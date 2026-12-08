@@ -1366,7 +1366,7 @@
         <button class="filter-pill" data-filter="estrategia">Estratégia</button>
       </div>
 
-      <div class="games-grid reveal" id="games-grid"></div>
+      <div class="games-grid" id="games-grid"></div>
     </div>
   </section>
 
@@ -1379,7 +1379,7 @@
         <p class="section-desc">Pensados para garantir a noite inteira (com direito a jogo rápido de esquenta para quebrar o gelo logo que a galera chega).</p>
       </div>
 
-      <div class="combos-grid reveal" id="combos-grid"></div>
+      <div class="combos-grid" id="combos-grid"></div>
     </div>
   </section>
 
@@ -2130,7 +2130,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.01, rootMargin: "0px 0px -20px 0px" });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
     renderGames("todos");
