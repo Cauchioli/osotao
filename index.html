@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Sótão : Jogos de Tabuleiro &amp; Encontros (Itapetininga/SP)</title>
+  <meta name="description" content="Onde o celular descansa e a mesa ganha vida. Acervo curado de jogos de tabuleiro modernos para alugar em Itapetininga/SP, noites de jogos em cafés parceiros e comunidade Achados d'O Sótão." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #1F1713;
+      --espresso-deep: #17110E;
+      --espresso-card: #281E19;
+      --wood: #4A372C;
+      --wood-muted: #6C5547;
+      --cream: #F4EFE6;
+      --cream-card: #FAF7F2;
+      --cream-soft: #EDE5D8;
+      --terracotta: #E06D3B;
+      --terracotta-hover: #C85B2C;
+      --terracotta-soft: rgba(224, 109, 59, 0.13);
+      --border-light: rgba(31, 23, 19, 0.11);
+      --border-dark: rgba(244, 239, 230, 0.13);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background-color: var(--cream);
+      color: var(--espresso);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAV */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(23, 17, 14, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--cream);
+    }
+
+    .nav-brand svg {
+      width: 24px;
+      height: 29px;
+      flex-shrink: 0;
+    }
+
+    .nav-brand span {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(244, 239, 230, 0.78);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracotta-hover);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--cream);
+      border-color: rgba(244, 239, 230, 0.32);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .btn-dark {
+      background-color: var(--espresso);
+      color: var(--cream);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    /* HERO */
+    .hero {
+      background: radial-gradient(circle at 22% 24%, rgba(224, 109, 59, 0.11), transparent 48%), var(--espresso);
+      color: var(--cream);
+      padding: 68px 0 76px;
+      border-bottom: 3px solid var(--terracotta);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--terracotta);
+      margin-bottom: 18px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background-color: var(--terracotta);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: rgba(244, 239, 230, 0.8);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .proof-item strong {
+      display: block;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .proof-item span {
+      font-size: 0.78rem;
+      color: rgba(244, 239, 230, 0.64);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .arch-frame {
+      border-radius: 220px 220px 18px 18px;
+      overflow: hidden;
+      border: 1px solid rgba(224, 109, 59, 0.35);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+      aspect-ratio: 4 / 4.5;
+      background-color: var(--espresso-card);
+    }
+
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-seal-float {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--terracotta);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      background-color: var(--espresso);
+    }
+
+    /* SECTIONS GENERAL */
+    section {
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.1;
+      color: var(--espresso);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--wood);
+      max-width: 620px;
+    }
+
+    /* GRAND SLAM STRIP */
+    .grand-slam {
+      background-color: var(--espresso-deep);
+      color: var(--cream);
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .gs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .gs-card {
+      border-left: 2px solid var(--terracotta);
+      padding-left: 18px;
+    }
+
+    .gs-card h3 {
+      font-size: 1.35rem;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .gs-card p {
+      font-size: 0.88rem;
+      color: rgba(244, 239, 230, 0.74);
+    }
+
+    /* CURADORIA INTERATIVA */
+    .curator-section {
+      background-color: var(--cream-soft);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .curator-box {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: 0 16px 38px rgba(31, 23, 19, 0.06);
+    }
+
+    .curator-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin: 26px 0 28px;
+    }
+
+    .step-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--wood);
+      margin-bottom: 10px;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background-color: var(--cream);
+      color: var(--espresso);
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--terracotta);
+    }
+
+    .choice-btn.selected {
+      background-color: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+      font-weight: 600;
+    }
+
+    .curator-result {
+      background-color: var(--espresso);
+      color: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .result-copy span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .result-copy h3 {
+      font-size: 1.75rem;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .result-copy p {
+      font-size: 0.9rem;
+      color: rgba(244, 239, 230, 0.8);
+      max-width: 560px;
+    }
+
+    /* FILTERS & GAMES */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 28px 0 30px;
+    }
+
+    .filter-pill {
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background-color: var(--cream-card);
+      color: var(--espresso);
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--terracotta);
+    }
+
+    .filter-pill.active {
+      background-color: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(31, 23, 19, 0.08);
+      border-color: rgba(224, 109, 59, 0.4);
+    }
+
+    .game-cover-stage {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(31, 23, 19, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 248px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .game-cover-stage img {
+      height: 216px;
+      width: auto;
+      max-width: 92%;
+      object-fit: contain;
+      border-radius: 6px;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-count-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(31, 23, 19, 0.84);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: var(--espresso);
+      border-color: rgba(31, 23, 19, 0.25);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* MODAL DETALHES DO JOGO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 11, 9, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--cream-card);
+      color: var(--espresso);
+      border-radius: var(--radius-lg);
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(224, 109, 59, 0.28);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 14px -44px 0;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 239, 230, 0.25);
+      background: var(--espresso);
+      color: var(--cream);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--terracotta);
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      padding: 32px;
+      align-items: start;
+    }
+
+    .gallery-main {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-main img {
+      max-height: 324px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: rgba(31, 23, 19, 0.82);
+      color: var(--cream);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-nav:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .gallery-nav.prev { left: 12px; }
+    .gallery-nav.next { right: 12px; }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .gallery-thumb {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 2px solid var(--border-light);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-thumb.active {
+      border-color: var(--terracotta);
+    }
+
+    .gallery-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .modal-info-block {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-info-block:last-of-type {
+      border-bottom: none;
+    }
+
+    .modal-info-block h4 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .modal-info-block p {
+      font-size: 0.92rem;
+      color: var(--wood);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 820px) {
+      .modal-body {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 22px;
+      }
+      .gallery-main {
+        height: 270px;
+      }
+      .gallery-main img {
+        max-height: 240px;
+      }
+    }
+
+    .game-card:hover .game-cover-stage img {
+      transform: scale(1.04);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(31, 23, 19, 0.07);
+      color: var(--espresso);
+    }
+
+    .badge.cat-a { background-color: var(--terracotta-soft); color: #A6441B; }
+    .badge.cat-b { background-color: rgba(74, 55, 44, 0.13); color: var(--espresso); }
+    .badge.cat-c { background-color: var(--espresso); color: var(--cream); }
+
+    .game-name {
+      font-size: 1.65rem;
+      line-height: 1.12;
+      margin-bottom: 8px;
+      color: var(--espresso);
+    }
+
+    .game-pitch {
+      font-size: 0.9rem;
+      color: var(--wood);
+      margin-bottom: 16px;
+    }
+
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--wood-muted);
+      padding-top: 12px;
+      margin-bottom: 16px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 16px;
+      background-color: var(--cream);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .price-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .price-col + .price-col {
+      border-left: 1px solid var(--border-light);
+      padding-left: 14px;
+    }
+
+    .price-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--wood-muted);
+      font-weight: 600;
+    }
+
+    .price-main {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    /* COMBOS DARK SECTION */
+    .dark-section {
+      background-color: var(--espresso);
+      color: var(--cream);
+    }
+
+    .dark-section .section-title {
+      color: var(--cream);
+    }
+
+    .dark-section .section-desc {
+      color: rgba(244, 239, 230, 0.74);
+    }
+
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .combo-card {
+      background-color: var(--espresso-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .combo-card:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-3px);
+    }
+
+    .combo-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .combo-name {
+      font-size: 1.7rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .combo-items {
+      font-size: 0.9rem;
+      color: rgba(244, 239, 230, 0.8);
+      margin-bottom: 20px;
+    }
+
+    .combo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+      gap: 12px;
+    }
+
+    .combo-price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .combo-price span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: rgba(244, 239, 230, 0.6);
+    }
+
+    /* MANIFESTO & VISION */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .manifesto-quote {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      line-height: 1.42;
+      color: var(--espresso);
+      border-left: 3px solid var(--terracotta);
+      padding-left: 22px;
+      margin: 22px 0;
+    }
+
+    .vision-figure {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 44px rgba(31, 23, 19, 0.12);
+      background-color: var(--espresso);
+    }
+
+    .vision-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+    }
+
+    .vision-caption {
+      padding: 14px 18px;
+      font-size: 0.82rem;
+      color: rgba(244, 239, 230, 0.82);
+      background-color: var(--espresso);
+    }
+
+    /* ACHADOS + PARCERIAS */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      margin-top: 28px;
+    }
+
+    .eco-card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eco-card.dark {
+      background-color: var(--espresso);
+      color: var(--cream);
+      border-color: var(--border-dark);
+    }
+
+    .eco-card h3 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .eco-card p {
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      opacity: 0.86;
+    }
+
+    .progress-wrap {
+      background-color: rgba(244, 239, 230, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      color: rgba(244, 239, 230, 0.85);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background-color: rgba(244, 239, 230, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 42%;
+      height: 100%;
+      background-color: var(--terracotta);
+      border-radius: 999px;
+    }
+
+    /* COMO FUNCIONA & FAQ */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: 30px 0 46px;
+    }
+
+    .step-card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .step-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.85rem;
+      color: var(--terracotta);
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.86rem;
+      color: var(--wood);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 780px;
+    }
+
+    .faq-item {
+      background-color: var(--cream-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--espresso);
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      font-weight: 400;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      font-size: 0.9rem;
+      color: var(--wood);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--espresso-deep);
+      color: rgba(244, 239, 230, 0.72);
+      padding: 52px 0 40px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-brand strong {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: rgba(244, 239, 230, 0.74);
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .manifesto-grid,
+      .ecosystem-grid {
+        grid-template-columns: 1fr;
+      }
+      .curator-steps,
+      .gs-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-seal-float {
+        width: 78px;
+        height: 78px;
+        bottom: -12px;
+        left: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 60px; }
+      .nav-brand span { font-size: 1.2rem; }
+      .hero { padding: 36px 0 46px; }
+      .hero-grid { gap: 30px; }
+      .hero-cta-group { flex-direction: column; }
+      .hero-cta-group .btn { width: 100%; min-height: 46px; }
+      .hero-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .proof-item strong { font-size: 1.25rem; }
+      .arch-frame { max-width: 310px; margin: 0 auto; aspect-ratio: 4 / 3.8; }
+      section { padding: 48px 0; }
+      .steps-row { grid-template-columns: 1fr; }
+      .curator-box { padding: 20px 16px; }
+      .curator-result { padding: 20px 18px; }
+      .curator-result .btn { width: 100%; }
+      .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin: 20px -16px 24px;
+        padding-left: 16px;
+        padding-right: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+      .filter-pill { flex-shrink: 0; white-space: nowrap; min-height: 40px; }
+      .games-grid, .combos-grid { grid-template-columns: 1fr; gap: 16px; }
+      .game-card { padding: 18px; }
+      .game-cover-stage { height: 220px; }
+      .game-cover-stage img { height: 188px; }
+      .card-actions .btn { min-height: 42px; font-size: 0.82rem; padding: 8px 10px; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal-dialog {
+        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+      .modal-body { padding: 18px 16px 28px; }
+      .gallery-main { height: 245px; }
+      .gallery-main img { max-height: 215px; }
+      .eco-card { padding: 24px 18px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACAO -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 114V50C12 24.5949 29.0132 6 50 6C70.9868 6 88 24.5949 88 50V114H12Z" fill="#E06D3B"/>
+          <circle cx="50" cy="46" r="12" fill="#1F1713"/>
+          <path d="M43 54L38 92H62L57 54H43Z" fill="#1F1713"/>
+        </svg>
+        <span>O SÓTÃO</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#curadoria">Indicação Rápida</a></li>
+        <li><a href="#acervo">Acervo (15)</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#manifesto">O Manifesto</a></li>
+        <li><a href="#achados">Achados &amp; Parcerias</a></li>
+      </ul>
+      <a href="#" id="nav-cta" class="btn btn-primary btn-sm">Montar Minha Mesa</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">Itapetininga/SP : Jogos de Tabuleiro &amp; Encontros</span>
+        <h1>Onde o celular descansa e a <em>mesa ganha vida.</em></h1>
+        <p class="hero-lead">Um acervo curado de jogos de tabuleiro modernos para alugar de sexta a segunda em Itapetininga, sem gastar R$ 300 numa caixa e sem perder a noite lendo manual gigante.</p>
+        <div class="hero-cta-group">
+          <a href="#curadoria" class="btn btn-primary">Descobrir Meu Jogo em 1 Minuto</a>
+          <a href="#acervo" class="btn btn-outline-light">Explorar os 15 Jogos</a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-item">
+            <strong>R$ 15 a R$ 35</strong>
+            <span>Fim de semana (sex a seg)</span>
+          </div>
+          <div class="proof-item">
+            <strong>90 segundos</strong>
+            <span>Áudio de regras incluso</span>
+          </div>
+          <div class="proof-item">
+            <strong>15 caixas</strong>
+            <span>Acervo 100% original</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="arch-frame">
+          <img src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, copos de café d'O Sótão e estantes de livros" />
+        </div>
+        <div class="hero-seal-float">
+          <img src="assets/selo.jpg" alt="Selo oficial O Sótão" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- GRAND SLAM STRIP -->
+  <div class="grand-slam">
+    <div class="container gs-grid">
+      <div class="gs-card">
+        <h3>Bônus Manual Zero</h3>
+        <p>Toda caixa acompanha um áudio ou vídeo curto de 90 segundos no WhatsApp para vocês abrirem e jogarem em 3 minutos.</p>
+      </div>
+      <div class="gs-card">
+        <h3>Curadoria em 3 Perguntas</h3>
+        <p>Você não precisa adivinhar o que funciona para o seu grupo. Nós indicamos o jogo exato para o clima da sua noite.</p>
+      </div>
+      <div class="gs-card">
+        <h3>Garantia de Primeira Mesa</h3>
+        <p>Se na primeira locação o grupo não curtir o jogo indicado, você ganha crédito facilitado no próximo fim de semana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURADORIA INTERATIVA -->
+  <section id="curadoria" class="curator-section">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Atendimento d'O Sótão</span>
+        <h2 class="section-title">Se o seu grupo é assim, vá nesse</h2>
+        <p class="section-desc">Responda 3 escolhas rápidas abaixo e veja na hora qual jogo principal (e qual reserva) combina perfeitamente com a sua mesa.</p>
+      </div>
+
+      <div class="curator-box reveal" style="margin-top: 26px;">
+        <div class="curator-steps">
+          <div class="step-group">
+            <label>1. Quem vai sentar à mesa?</label>
+            <div class="choice-list" data-q="group">
+              <button class="choice-btn selected" data-val="casal">Casal ou dupla (2 pessoas)</button>
+              <button class="choice-btn" data-val="familia">Família com crianças (8+ anos)</button>
+              <button class="choice-btn" data-val="amigos">Amigos na resenha (3 a 6 pessoas)</button>
+              <button class="choice-btn" data-val="grande">Turma grande / festa (6 a 12 pessoas)</button>
+            </div>
+          </div>
+
+          <div class="step-group">
+            <label>2. Qual o clima da noite?</label>
+            <div class="choice-list" data-q="vibe">
+              <button class="choice-btn selected" data-val="leve">Leve, bonito e sem estresse</button>
+              <button class="choice-btn" data-val="risada">Dar risada, blefar e provocar</button>
+              <button class="choice-btn" data-val="estrategia">Pensar, planejar e competir</button>
+            </div>
+          </div>
+
+          <div class="step-group">
+            <label>3. Quanto tempo vocês têm?</label>
+            <div class="choice-list" data-q="time">
+              <button class="choice-btn selected" data-val="curto">Partidas rápidas (15 a 30 min)</button>
+              <button class="choice-btn" data-val="medio">Sem pressa (45 min a 1h30)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="curator-result" id="curator-result">
+          <div class="result-copy">
+            <span>Indicação d'O Sótão para a sua mesa</span>
+            <h3 id="rec-title">Sea Salt &amp; Paper (Reserva: Takenoko)</h3>
+            <p id="rec-desc">Arte de origami premiada, regras simples em 3 minutos e partidas deliciosas de 30 minutos para curtir a dois.</p>
+          </div>
+          <a href="#" id="rec-cta" target="_blank" rel="noopener" class="btn btn-primary">Reservar essa indicação</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACERVO COMPLETO -->
+  <section id="acervo">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Acervo Atual em Itapetininga</span>
+        <h2 class="section-title">Os 15 jogos disponíveis para alugar</h2>
+        <p class="section-desc">Todas as caixas são 100% originais, conferidas e higienizadas. Escolha o período de fim de semana (sexta a segunda) ou 7 dias corridos.</p>
+      </div>
+
+      <div class="filters reveal" id="filter-bar">
+        <button class="filter-pill active" data-filter="todos">Todos (15)</button>
+        <button class="filter-pill" data-filter="casal">Casal</button>
+        <button class="filter-pill" data-filter="familia">Família</button>
+        <button class="filter-pill" data-filter="resenha">Resenha e Blefe</button>
+        <button class="filter-pill" data-filter="grande">Grupo Grande (6+)</button>
+        <button class="filter-pill" data-filter="bar">Mesa de Bar / Rápido</button>
+        <button class="filter-pill" data-filter="estrategia">Estratégia</button>
+      </div>
+
+      <div class="games-grid reveal" id="games-grid"></div>
+    </div>
+  </section>
+
+  <!-- COMBOS -->
+  <section id="combos" class="dark-section">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Economia de até 20%</span>
+        <h2 class="section-title">Os 6 Combos d'O Sótão</h2>
+        <p class="section-desc">Pensados para garantir a noite inteira (com direito a jogo rápido de esquenta para quebrar o gelo logo que a galera chega).</p>
+      </div>
+
+      <div class="combos-grid reveal" id="combos-grid"></div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO & VISAO -->
+  <section id="manifesto">
+    <div class="container manifesto-grid reveal">
+      <div>
+        <span class="eyebrow">Por que O Sótão existe</span>
+        <h2 class="section-title">Um refúgio urbano fora das telas</h2>
+        <blockquote class="manifesto-quote">
+          "A gente cansou de ver sexta-feira virar quatro pessoas no mesmo sofá, cada uma rolando o próprio celular. O que fica na memória nunca é o que você viu numa tela: é a risada de um blefe bem dado, uma boa história e o café que esfriou enquanto ninguém queria ir embora."
+        </blockquote>
+        <p class="section-desc">O Sótão começa hoje em Itapetininga levando nosso acervo de jogos modernos até a sua mesa e organizando encontros em cafés parceiros, com um sonho claro no horizonte: abrir nossa esquina física unindo jogos de tabuleiro, livraria e cafeteria.</p>
+      </div>
+
+      <figure class="vision-figure">
+        <img src="assets/fachada.jpg" alt="Visão arquitetônica futura da fachada d'O Sótão em Itapetininga" />
+        <figcaption class="vision-caption">Visão de futuro d'O Sótão em Itapetininga : Jogos, Livros &amp; Café. Cada aluguel e cada oferta da comunidade ajudam a construir essa esquina.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ACHADOS + PARCERIAS -->
+  <section id="achados" style="background-color: var(--cream-soft); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Comunidade e Expansão</span>
+        <h2 class="section-title">Mais do que aluguel: um movimento local</h2>
+      </div>
+
+      <div class="ecosystem-grid reveal">
+        <div class="eco-card dark">
+          <div>
+            <span class="eyebrow">Canal Público de Ofertas (WhatsApp)</span>
+            <h3>Achados d'O Sótão</h3>
+            <p>Garimpamos quedas reais de preço em jogos de tabuleiro, livros e itens de café na Amazon, Mercado Livre e Shopee. Sempre com sinceridade: avisamos se vale comprar hoje ou alugar primeiro com a gente para testar.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Caixa Aberto da Comunidade (Próximo jogo do acervo)</span>
+                <strong>Votação aberta no canal</strong>
+              </div>
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+          <a href="#" id="btn-achados" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Seguir o Canal Achados d'O Sótão</a>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <span class="eyebrow">Cafés, Bares e Escolas</span>
+            <h3>Noites d'O Sótão &amp; O Sótão na Escola</h3>
+            <p>Levamos nosso acervo e curadoria presencial para <strong>noites de jogos em cafeterias e bares parceiros</strong> de Itapetininga, além de oficinas lúdicas para <strong>escolas particulares e SESI</strong> (socialização presencial, raciocínio lógico e pausa real das telas para adolescentes).</p>
+          </div>
+          <a href="#" id="btn-parceria" target="_blank" rel="noopener" class="btn btn-dark" style="width: 100%;">Conversar sobre Parceria ou Evento</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA & FAQ -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Simples e Sem Mensalidade</span>
+        <h2 class="section-title">Como funciona o aluguel</h2>
+      </div>
+
+      <div class="steps-row reveal">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h4>Escolha no catálogo</h4>
+          <p>Clique no jogo ou combo desejado e confirme a disponibilidade pelo WhatsApp.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h4>Cadastro e Pix</h4>
+          <p>Cadastro simples (nome, CPF e endereço), aceite do termo de 1 página e pagamento via Pix.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h4>Retirada ou entrega</h4>
+          <p>Retirada em mãos em Itapetininga ou entrega local sob taxa fixa de R$ 5 a R$ 10.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04</span>
+          <h4>Jogue e devolva</h4>
+          <p>Fique de sexta a segunda (com áudio de regras de 90s) e devolva com conferência rápida.</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 class="serif" style="font-size: 1.9rem; margin-bottom: 18px;">Dúvidas frequentes</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Nunca joguei jogos modernos e tenho medo de não entender as regras. Como funciona?</summary>
+            <div class="faq-answer">Você não precisa ler manual gigante. Junto com cada locação enviamos um áudio ou vídeo curto de 90 segundos no WhatsApp explicando exatamente como começar a jogar em 3 minutos, e ficamos disponíveis no fim de semana se surgir qualquer dúvida na mesa.</div>
+          </details>
+          <details class="faq-item">
+            <summary>E se sem querer perdermos uma carta ou peça durante o fim de semana?</summary>
+            <div class="faq-answer">Sem pânico. Caso falte alguma peça na conferência da devolução, você tem 48 horas para procurar em casa e devolver sem custo. Se não encontrar, cobramos apenas a taxa justa de reposição do componente (ou o valor de reposição integral apenas se o jogo ficar inutilizável, como em caso de líquido derramado).</div>
+          </details>
+          <details class="faq-item">
+            <summary>Qual o prazo padrão de retirada e devolução?</summary>
+            <div class="faq-answer">No plano de fim de semana, você retira na sexta-feira e devolve na segunda-feira em horário combinado. Também oferecemos o período estendido de 7 dias corridos para quem quer jogar com calma durante a semana.</div>
+          </details>
+          <details class="faq-item">
+            <summary>O Sótão já tem loja física aberta para visitar?</summary>
+            <div class="faq-answer">Ainda estamos na Fase 1: operamos com aluguel sob reserva em Itapetininga, grupo Achados d'O Sótão e noites de jogos em cafés parceiros. Todo o crescimento desta fase está construindo o nosso futuro espaço físico de cafeteria, livraria e ludoteca.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE DETALHES DO JOGO -->
+  <div class="modal-backdrop" id="game-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Fechar detalhes">&times;</button>
+      <div class="modal-body">
+        <div>
+          <div class="gallery-main">
+            <button class="gallery-nav prev" id="gal-prev" aria-label="Foto anterior">&#8249;</button>
+            <img id="modal-main-img" src="" alt="" />
+            <button class="gallery-nav next" id="gal-next" aria-label="Próxima foto">&#8250;</button>
+          </div>
+          <div class="gallery-thumbs" id="modal-thumbs"></div>
+        </div>
+        <div>
+          <div class="card-top" style="margin-bottom: 10px;">
+            <span class="badge" id="modal-cat"></span>
+            <span class="badge" id="modal-age"></span>
+          </div>
+          <h2 id="modal-title" class="section-title" style="font-size: 2rem; margin-bottom: 6px;"></h2>
+          <div class="game-meta" id="modal-meta" style="margin-bottom: 18px; border-top: none; padding-top: 0;"></div>
+
+          <div class="modal-info-block">
+            <h4>Como funciona em 30 segundos</h4>
+            <p id="modal-rules"></p>
+          </div>
+          <div class="modal-info-block">
+            <h4>Clima da mesa</h4>
+            <p id="modal-vibe"></p>
+          </div>
+          <div class="modal-info-block">
+            <h4>Componentes na caixa</h4>
+            <p id="modal-components"></p>
+          </div>
+          <div class="modal-info-block">
+            <h4>Dica d'O Sótão</h4>
+            <p id="modal-tip"></p>
+          </div>
+
+          <div class="price-row">
+            <div class="price-col">
+              <span class="price-label">Fim de semana (sex a seg)</span>
+              <span class="price-main" id="modal-fds"></span>
+            </div>
+            <div class="price-col">
+              <span class="price-label">7 dias corridos</span>
+              <span class="price-main" id="modal-week"></span>
+            </div>
+          </div>
+          <a href="#" id="modal-wa" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Reservar este jogo no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>O SÓTÃO</strong>
+        <span>Onde o celular descansa e a mesa ganha vida. Itapetininga/SP.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#curadoria">Indicação Rápida</a>
+        <a href="#acervo">Acervo</a>
+        <a href="#combos">Combos</a>
+        <a href="#achados">Achados d'O Sótão</a>
+        <a href="#" id="footer-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // CONFIGURACAO RAPIDA: troque pelo seu WhatsApp com DDI + DDD (ex: 5515999999999)
+    const WHATSAPP_NUMBER = "5515999999999";
+
+    function wa(msg) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    const GAMES = [
+      {
+        name: "Coup",
+        images: ["assets/games/coup.jpg", "assets/games/coup-2.jpg", "assets/games/coup-3.jpg"],
+        cat: "A",
+        catLabel: "Entrada",
+        players: "2 a 6 jogadores",
+        time: "15 min",
+        age: "10+",
+        pitch: "Mentir olhando no olho e ainda ser aplaudido por isso. Blefe puro, acusações e revanche imediata.",
+        rules: "Cada jogador começa com 2 cartas secretas de personagens e 2 moedas. No seu turno, você anuncia uma ação (pegar moedas, cobrar taxas, assassinar ou bloquear) e pode estar blefando. Se alguém duvidar e você estiver mentindo, perde uma carta; se estiver falando a verdade, quem duvidou é quem perde. O último com cartas vence.",
+        vibe: "Olhares desconfiados, risadas altas, acusações e pedidos imediatos de revanche.",
+        components: "Cartas de personagens (com expansão A Reforma), cartas de resumo de ações, fichas de moedas e manual.",
+        tip: "Caixa compacta e partida de 15 minutos. Perfeito para mesa de bar, esquenta da noite ou quem nunca jogou além de Uno. Acompanha áudio de regras de 90 segundos.",
+        fds: "R$ 15",
+        week: "R$ 25",
+        tags: ["resenha", "bar"]
+      },
+      {
+        name: "Coup (Edição Disney)",
+        images: ["assets/games/coup-disney.jpg", "assets/games/coup-disney-2.jpg"],
+        cat: "A",
+        catLabel: "Entrada",
+        players: "2 a 6 jogadores",
+        time: "15 min",
+        age: "10+",
+        pitch: "Toda a tensão e blefe clássico de Coup com personagens icônicos da Disney. Sucesso imediato com casais, amigos e famílias.",
+        rules: "A mesma mecânica ágil e viciante de blefe do Coup clássico, agora vestida com personagens clássicos e vilões da Disney (Artimanhas Ardilosas). Anuncie habilidades, blefe sem piscar e elimine as cartas dos rivais.",
+        vibe: "Nostalgia Disney misturada com zoeira leve e muita desconfiança na mesa.",
+        components: "Cartas ilustradas de personagens Disney, cartas de referência rápida, moedas/fichas temáticas e manual.",
+        tip: "Ótima porta de entrada para apresentar jogos de blefe para famílias, casais e grupos que adoram o universo Disney.",
+        fds: "R$ 15",
+        week: "R$ 25",
+        tags: ["resenha", "bar", "familia", "casal"]
+      },
+      {
+        name: "Scout",
+        images: ["assets/games/scout.jpg", "assets/games/scout-2.jpg", "assets/games/scout-3.jpg", "assets/games/scout-4.jpg"],
+        cat: "A",
+        catLabel: "Entrada",
+        players: "2 a 5 jogadores",
+        time: "15 a 20 min",
+        age: "9+",
+        pitch: "Indicado ao Oscar dos jogos de tabuleiro: um card game viciante onde você não pode reorganizar a ordem das cartas na sua mão.",
+        rules: "Você comanda um circo tentando montar combinações mais fortes que a mesa (pares, trincas ou sequências), mas com uma regra genial: não pode mudar a ordem das cartas na sua mão. Você escolhe entre jogar um conjunto mais forte ou 'recrutar' (Scout) uma carta da mesa para encaixar exatamente onde precisa.",
+        vibe: "Rápido, tenso e absurdamente viciante; sempre gera um 'só mais uma rodada!'.",
+        components: "Cartas duplas numeradas de circo, fichas de pontuação e recrutamento (Scout & Show), marcador de jogador inicial e manual.",
+        tip: "Caixa pequenininha, cabe em qualquer mesa de café ou bar e agrada tanto iniciantes quanto jogadores experientes.",
+        fds: "R$ 15",
+        week: "R$ 25",
+        tags: ["resenha", "bar", "casal", "familia"]
+      },
+      {
+        name: "Sea Salt & Paper",
+        images: ["assets/games/sea-salt-and-paper.jpg"],
+        cat: "A",
+        catLabel: "Entrada",
+        players: "2 a 4 jogadores",
+        time: "30 min",
+        age: "8+",
+        pitch: "Um dos card games modernos mais elogiados do mundo, ilustrado com origamis reais. Elegante, tático e viciante.",
+        rules: "Em cada turno você compra cartas do baralho ou dos descartes para montar coleções de criaturas marinhas e ativar duplas com efeitos imediatos (roubar carta, jogar de novo, olhar o descarte). Quando atingir 7 pontos, você decide se encerra a rodada na hora ou aposta na última chance para pontuar ainda mais.",
+        vibe: "Leve, bonito na mesa e cheio de tensão gostosa na hora de decidir se arrisca ou encerra a rodada.",
+        components: "58 cartas ilustradas com fotografias de origamis artesanais, cartas de ajuda e manual.",
+        tip: "Caixa minúscula e visual impecável. Perfeito para levar em cafés, viagens ou noites de casal fora das telas.",
+        fds: "R$ 15",
+        week: "R$ 25",
+        tags: ["casal", "bar", "familia", "estrategia"]
+      },
+      {
+        name: "Perfil 6",
+        images: ["assets/games/perfil-6.jpg"],
+        cat: "A",
+        catLabel: "Entrada",
+        players: "2 a 6+ jogadores",
+        time: "30 a 45 min",
+        age: "12+",
+        pitch: "O clássico brasileiro de adivinhação e cultura geral com centenas de novas cartas de pessoas, lugares, coisas e anos.",
+        rules: "Um jogador sorteia uma carta e lê pistas numeradas de 1 a 20 escolhidas pelos adversários. Quanto menos dicas você precisar para acertar o perfil secreto, mais casas avança no tabuleiro até cruzar a chegada.",
+        vibe: "Diversão imediata para a sala inteira, debates engraçados e competição saudável entre gerações.",
+        components: "Tabuleiro completo, centenas de cartas de perfis (Edição 6), peões coloridos, fichas de dicas e manual.",
+        tip: "Aposta sem erro para reuniões de família, Natal, Réveillon e grupos onde nem todo mundo costuma jogar.",
+        fds: "R$ 15",
+        week: "R$ 25",
+        tags: ["familia", "grande", "resenha"]
+      },
+      {
+        name: "Perfil Express",
+        images: ["assets/games/perfil-express.jpg"],
+        cat: "A",
+        catLabel: "Entrada",
+        players: "2+ jogadores",
+        time: "20 a 30 min",
+        age: "Familiar",
+        pitch: "Adivinhe quem ou o que é com o mínimo de dicas. Gritaria de chute, cultura geral e zero barreira de regras.",
+        rules: "Um jogador sorteia uma carta e lê dicas sobre uma pessoa, lugar, objeto ou ano misterioso, uma por vez. Quem arrisca primeiro e acerta usando menos dicas marca mais pontos; errar passa a vez.",
+        vibe: "Gritaria de chute, discussão de cultura geral e muito 'era óbvio!' ao redor da mesa.",
+        components: "Baralho completo de cartas de perfil com dicas progressivas, tabuleiro/marcadores compactos e manual.",
+        tip: "Aguenta muita gente ao mesmo tempo sem exigir explicação demorada. Ideal para confraternizações, aniversários e festas em família.",
+        fds: "R$ 15",
+        week: "R$ 25",
+        tags: ["familia", "grande", "bar", "resenha"]
+      },
+      {
+        name: "That Time You Killed Me",
+        images: [
+          "assets/games/that-time-you-killed-me.jpg",
+          "assets/games/that-time-2.jpg",
+          "assets/games/that-time-3.jpg",
+          "assets/games/that-time-4.jpg",
+          "assets/games/that-time-5.jpg",
+          "assets/games/that-time-6.jpg"
+        ],
+        cat: "B",
+        catLabel: "Intermediário",
+        players: "2 jogadores",
+        time: "15 a 30 min",
+        age: "14+",
+        pitch: "Duelo inteligente para duas pessoas atravessando passado, presente e futuro. O que você muda hoje altera o resto.",
+        rules: "Você e seu oponente são viajantes do tempo disputando em três tabuleiros simultâneos (Passado, Presente e Futuro). Movimente suas peças, crie paradoxos e elimine o rival em duas eras antes que ele faça o mesmo com você.",
+        vibe: "Silêncio concentrado de quem está planejando, seguido de 'como assim você mudou o passado?!'.",
+        components: "3 tabuleiros de épocas (Passado, Presente, Futuro), peças de madeira dos viajantes, caixas de capítulos extras e manual.",
+        tip: "Um dos melhores jogos modernos feitos exclusivamente para 2 pessoas. Perfeito para casais competitivos e duplas.",
+        fds: "R$ 25",
+        week: "R$ 40",
+        tags: ["casal", "bar", "estrategia"]
+      },
+      {
+        name: "King of Tokyo",
+        images: ["assets/games/king-of-tokyo.jpg", "assets/games/king-of-tokyo-2.jpg", "assets/games/king-of-tokyo-3.jpg"],
+        cat: "B",
+        catLabel: "Intermediário",
+        players: "2 a 6 jogadores",
+        time: "30 min",
+        age: "8+",
+        pitch: "Monstros gigantes disputando a cidade na base dos dados. Fácil de explicar, muita torcida e ótimo com crianças.",
+        rules: "Role 6 dados grandes até três vezes por turno para escolher entre atacar outros monstros, se curar, juntar cubos de energia para comprar superpoderes ou somar pontos. Quem domina Tóquio pontua rápido, mas apanha de todos os outros. Vence quem chegar a 20 pontos ou for o último monstro de pé.",
+        vibe: "Torcida, provocação saudável e dados pesados rolando pela mesa.",
+        components: "Tabuleiro de Tóquio, 6 monstros em standees com marcadores de vida e pontos, 6 dados pretos exclusivos, cubos verdes de energia e cartas de poder.",
+        tip: "Acerta em cheio famílias com crianças a partir de 8 anos e grupos iniciantes que querem ação imediata.",
+        fds: "R$ 25",
+        week: "R$ 40",
+        tags: ["familia", "resenha"]
+      },
+      {
+        name: "Deception: Murder in Hong Kong",
+        images: ["assets/games/deception.jpg", "assets/games/deception-2.jpg"],
+        cat: "B",
+        catLabel: "Intermediário",
+        players: "4 a 12 jogadores",
+        time: "15 a 30 min",
+        age: "14+",
+        pitch: "Ninguém confia em ninguém e o assassino está sentado na mesa. Debate acalorado, pistas forenses e mistério.",
+        rules: "Um jogador é o Cientista Forense e sabe quem é o assassino, a arma e a pista chave, mas não pode falar: ele só aponta indícios nas placas forenses. Os investigadores debatem entre si tentando apontar o culpado enquanto o assassino (sentado na mesma mesa) tenta despistar o grupo.",
+        vibe: "Debate acalorado, teorias malucas e acusações apontando o dedo na cara.",
+        components: "Placas de cena forense, marcadores de bala, distintivos de investigador, mais de 200 cartas de pistas e armas do crime, e cartas de papéis secretos.",
+        tip: "O campeão absoluto para grupos grandes (6 a 12 pessoas) e resenhas de fim de semana. Todo mundo participa do início ao fim.",
+        fds: "R$ 25",
+        week: "R$ 40",
+        tags: ["resenha", "grande"]
+      },
+      {
+        name: "Takenoko",
+        images: ["assets/games/takenoko.jpg", "assets/games/takenoko-2.jpg", "assets/games/takenoko-3.jpg", "assets/games/takenoko-4.jpg"],
+        cat: "B",
+        catLabel: "Intermediário",
+        players: "2 a 4 jogadores",
+        time: "45 min",
+        age: "8+",
+        pitch: "Cultive bambus no jardim imperial enquanto o panda faminto devora tudo. Visual lindo, clima leve e zero agressividade.",
+        rules: "Você expande o jardim imperial com terrenos coloridos, irriga os lotes, move o jardineiro para fazer o bambu crescer em 3D e move o panda para comer os brotos, cumprindo objetivos secretos para somar mais pontos.",
+        vibe: "Acolhedor, bonito na mesa e relaxante, com miniaturas que chamam atenção de todo mundo.",
+        components: "Miniaturas pintadas do Panda e do Jardineiro, peças hexagonais de jardim, segmentos de bambu 3D em 3 cores, dado climático e cartas de objetivo (100% sleevadas).",
+        tip: "Nosso exemplar está 100% sleevado e impecável. Escolha certeira para casal iniciante ou tarde em família.",
+        fds: "R$ 25",
+        week: "R$ 40",
+        tags: ["casal", "familia"]
+      },
+      {
+        name: "7 Wonders",
+        images: ["assets/games/7-wonders.jpg", "assets/games/7-wonders-2.jpg"],
+        cat: "B",
+        catLabel: "Intermediário",
+        players: "2 a 7 jogadores",
+        time: "30 min",
+        age: "10+",
+        pitch: "Construa uma civilização antiga em 30 minutos com todo mundo jogando ao mesmo tempo, sem tempo ocioso.",
+        rules: "Cada jogador lidera uma das 7 Maravilhas do Mundo Antigo ao longo de três eras. Todos escolhem uma carta simultaneamente e passam o resto da mão para o vizinho, construindo recursos, comércio, ciência e exército.",
+        vibe: "Ritmo ágil, zero espera entre turnos e decisões inteligentes do começo ao fim.",
+        components: "7 tabuleiros de Maravilhas, baralhos das Eras I, II e III, moedas, marcadores de conflito militar e bloco de pontuação.",
+        tip: "Raridade no mundo dos jogos: entrega estratégia real para até 7 pessoas fechando em meia hora.",
+        fds: "R$ 25",
+        week: "R$ 40",
+        tags: ["grande", "estrategia"]
+      },
+      {
+        name: "Dungeon Fighter (2ª Edição)",
+        images: ["assets/games/dungeon-fighter.jpg", "assets/games/dungeon-fighter-2.jpg", "assets/games/dungeon-fighter-3.jpg", "assets/games/dungeon-fighter-4.jpg"],
+        cat: "C",
+        catLabel: "Especial",
+        players: "1 a 6 jogadores",
+        time: "45 min",
+        age: "14+",
+        pitch: "Cooperativo de pura risada: derrote monstros arremessando dados em alvos de olhos fechados, de costas ou por baixo da perna.",
+        rules: "Todos jogam juntos explorando uma masmorra cheia de monstros bizarros. Para causar dano, o dado precisa quicar na mesa e cair no tabuleiro alvo central, muitas vezes obedecendo desafios físicos absurdos (olhos fechados, mão trocada, de costas ou passando por baixo da perna).",
+        vibe: "Bagunça garantida, gargalhadas altas e a mesa inteira comemorando cada arremesso improvável.",
+        components: "Tabuleiro alvo gigante, dados coloridos de heróis e bônus, cartas de monstros, salas, equipamentos, fichas de vida/moedas e tabuleiros de heróis.",
+        tip: "Nosso exemplar está seminovo e impecável. Use uma mesa com espaço livre e prepare o celular para gravar as risadas.",
+        fds: "R$ 30",
+        week: "R$ 45",
+        tags: ["resenha", "familia"]
+      },
+      {
+        name: "Tiranos da Umbreterna (D&D)",
+        images: ["assets/games/tiranos-da-umbreterna.jpg", "assets/games/tiranos-2.jpg", "assets/games/tiranos-3.jpg", "assets/games/tiranos-4.jpg"],
+        cat: "C",
+        catLabel: "Peso Pesado",
+        players: "2 a 4 jogadores",
+        time: "60 a 90 min",
+        age: "12+",
+        pitch: "Domine o mundo subterrâneo de Dungeons & Dragons recrutando cartas e disputando território com decisões profundas.",
+        rules: "Você comanda uma casa nobre na Umbreterna combinando construção de baralho (deckbuilding) com controle de área no mapa. Recrute lacaios, posicione tropas, envie espiões e domine cidades estratégicas para somar mais pontos.",
+        vibe: "Tenso, imersivo, estratégico e cheio de reviravoltas e traições calculadas.",
+        components: "Tabuleiro grande do mapa da Umbreterna, mais de 250 cartas de baralhos temáticos, marcadores de tropas e espiões de 4 casas, fichas de pontos e manual.",
+        tip: "Nosso peso pesado para quem gosta de fantasia, RPG e estratégia densa. Vale pegar no plano de 7 dias para jogar várias partidas.",
+        fds: "R$ 35",
+        week: "R$ 55",
+        tags: ["estrategia"]
+      },
+      {
+        name: "KeyForge: Era da Ascensão",
+        images: ["assets/games/keyforge-era-ascensao.jpg"],
+        cat: "C",
+        catLabel: "Especial",
+        players: "2 jogadores",
+        time: "45 min",
+        age: "14+",
+        pitch: "Card game competitivo 1 contra 1 com baralhos únicos já prontos: abre a caixa, escolhe seu deck e duela.",
+        rules: "Criado pelo designer de Magic: The Gathering, cada baralho de KeyForge é único no mundo e vem 100% pronto. Em cada turno você escolhe uma das 3 casas do seu deck, ativa criaturas e junta Éter para forjar 3 chaves antes do adversário.",
+        vibe: "Duelo concentrado, combos criativos de cartas e surpresas a cada partida.",
+        components: "Conjunto completo para 2 jogadores com baralhos exclusivos prontos, fichas de chaves, marcadores de Éter, dano e correntes, e tapetes/guias.",
+        tip: "Perfeito para casais ou amigos que amam card games mas não querem gastar fortunas montando baralho.",
+        fds: "R$ 30",
+        week: "R$ 45",
+        tags: ["casal", "estrategia"]
+      },
+      {
+        name: "KeyForge: Mutação em Massa",
+        images: ["assets/games/keyforge-mutacao.jpg"],
+        cat: "C",
+        catLabel: "Especial",
+        players: "2 jogadores",
+        time: "45 min",
+        age: "14+",
+        pitch: "Conjunto inicial 1 contra 1 com criaturas mutantes e combinações intensas de cartas sem precisar montar baralho.",
+        rules: "Expansão independente e completa para 2 duelistas, trazendo criaturas gigantes de múltiplas cartas, mutações de Éter e novos efeitos táticos para forjar as 3 chaves antes do oponente.",
+        vibe: "Combos explosivos, leitura tática e alto fator replay em duelos 1 contra 1.",
+        components: "Caixa inicial completa para 2 jogadores com 2 baralhos únicos de Mutação em Massa, chaves, fichas de Éter, dano, proteção e manual.",
+        tip: "Pode ser alugado junto com a Era da Ascensão para misturar baralhos diferentes e fazer um mini torneio em casa.",
+        fds: "R$ 30",
+        week: "R$ 45",
+        tags: ["casal", "estrategia"]
+      }
+    ];
+
+    const COMBOS = [
+      {
+        tag: "Casal (Economia ~20%)",
+        name: "Noite a Dois",
+        items: "2 jogos escolhidos para jogar a dois (ex: Takenoko + That Time You Killed Me, ou Sea Salt & Paper + Scout).",
+        price: "R$ 40",
+        period: "Fim de semana (sex a seg)"
+      },
+      {
+        tag: "Iniciantes (Economia ~18%)",
+        name: "Primeiro Contato",
+        items: "3 jogos de entrada fáceis de explicar (Coup + Perfil Express + King of Tokyo).",
+        price: "R$ 45",
+        period: "Fim de semana (sex a seg)"
+      },
+      {
+        tag: "Com Crianças 8+ (Economia ~15%)",
+        name: "Família na Mesa",
+        items: "3 jogos leves para todas as idades (Takenoko + King of Tokyo + Perfil Express).",
+        price: "R$ 55",
+        period: "Fim de semana (sex a seg)"
+      },
+      {
+        tag: "4 a 6 Amigos (Economia ~20%)",
+        name: "Resenha com Amigos",
+        items: "3 jogos de risada, blefe e bagunça boa (Deception + Coup + Dungeon Fighter).",
+        price: "R$ 55",
+        period: "Fim de semana (sex a seg)"
+      },
+      {
+        tag: "6 a 12 Pessoas (Economia ~18%)",
+        name: "Festa Completa",
+        items: "4 jogos para ninguém ficar de fora (Deception + Perfil Express + Coup + King of Tokyo).",
+        price: "R$ 65",
+        period: "Fim de semana (sex a seg)"
+      },
+      {
+        tag: "7 Dias Inteiros (Economia ~20%)",
+        name: "Semana Estratégica",
+        items: "2 jogos da categoria C somados a 1 jogo da categoria B para jogar com calma durante a semana.",
+        price: "R$ 95",
+        period: "Período de 7 dias"
+      }
+    ];
+
+    // RENDER GAMES
+    const gamesGrid = document.getElementById("games-grid");
+    function renderGames(filter) {
+      const list = filter === "todos" ? GAMES : GAMES.filter(g => g.tags.includes(filter));
+      gamesGrid.innerHTML = list.map(g => {
+        const gameIdx = GAMES.indexOf(g);
+        const msg = `Olá! Vi o site d'O Sótão e quero reservar o jogo "${g.name}" para o fim de semana.`;
+        const photoBadge = g.images.length > 1
+          ? `<span class="photo-count-badge">${g.images.length} fotos</span>`
+          : `<span class="photo-count-badge">Ver detalhes</span>`;
+        return `
+          <article class="game-card">
+            <div>
+              <div class="game-cover-stage" data-open-game="${gameIdx}" title="Clique para ver fotos, regras e componentes">
+                <img src="${g.images[0]}" alt="Capa do jogo ${g.name}" loading="lazy" />
+                ${photoBadge}
+              </div>
+              <div class="card-top">
+                <span class="badge cat-${g.cat.toLowerCase()}">Categoria ${g.cat} : ${g.catLabel}</span>
+                <span class="badge">${g.age}</span>
+              </div>
+              <h3 class="game-name" style="cursor: pointer;" data-open-game="${gameIdx}">${g.name}</h3>
+              <p class="game-pitch">${g.pitch}</p>
+            </div>
+            <div>
+              <div class="game-meta">
+                <span>${g.players}</span>
+                <span>•</span>
+                <span>${g.time}</span>
+              </div>
+              <div class="price-row">
+                <div class="price-col">
+                  <span class="price-label">Fim de semana</span>
+                  <span class="price-main">${g.fds}</span>
+                </div>
+                <div class="price-col">
+                  <span class="price-label">7 dias corridos</span>
+                  <span class="price-main">${g.week}</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-outline-dark btn-sm" data-open-game="${gameIdx}">Detalhes e regras</button>
+                <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Reservar</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // MODAL DE DETALHES & GALERIA
+    const modal = document.getElementById("game-modal");
+    const modalMainImg = document.getElementById("modal-main-img");
+    const modalThumbs = document.getElementById("modal-thumbs");
+    const galPrev = document.getElementById("gal-prev");
+    const galNext = document.getElementById("gal-next");
+    let currentGame = null;
+    let currentImgIdx = 0;
+
+    function updateGallery() {
+      if (!currentGame) return;
+      modalMainImg.src = currentGame.images[currentImgIdx];
+      modalMainImg.alt = `${currentGame.name} (${currentImgIdx + 1}/${currentGame.images.length})`;
+      const multi = currentGame.images.length > 1;
+      galPrev.style.display = multi ? "flex" : "none";
+      galNext.style.display = multi ? "flex" : "none";
+      modalThumbs.style.display = multi ? "flex" : "none";
+      modalThumbs.innerHTML = currentGame.images.map((src, idx) => `
+        <button type="button" class="gallery-thumb ${idx === currentImgIdx ? "active" : ""}" data-thumb="${idx}">
+          <img src="${src}" alt="Miniatura ${idx + 1}" />
+        </button>
+      `).join("");
+    }
+
+    function openGameModal(idx) {
+      currentGame = GAMES[idx];
+      currentImgIdx = 0;
+      const catEl = document.getElementById("modal-cat");
+      catEl.className = `badge cat-${currentGame.cat.toLowerCase()}`;
+      catEl.textContent = `Categoria ${currentGame.cat} : ${currentGame.catLabel}`;
+      document.getElementById("modal-age").textContent = currentGame.age;
+      document.getElementById("modal-title").textContent = currentGame.name;
+      document.getElementById("modal-meta").innerHTML = `<span>${currentGame.players}</span><span>•</span><span>${currentGame.time}</span>`;
+      document.getElementById("modal-rules").textContent = currentGame.rules;
+      document.getElementById("modal-vibe").textContent = currentGame.vibe;
+      document.getElementById("modal-components").textContent = currentGame.components;
+      document.getElementById("modal-tip").textContent = currentGame.tip;
+      document.getElementById("modal-fds").textContent = currentGame.fds;
+      document.getElementById("modal-week").textContent = currentGame.week;
+      document.getElementById("modal-wa").href = wa(`Olá! Vi os detalhes e fotos de "${currentGame.name}" no site d'O Sótão e quero reservar para o fim de semana.`);
+      updateGallery();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGameModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    gamesGrid.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-game]");
+      if (trigger) {
+        openGameModal(Number(trigger.dataset.openGame));
+      }
+    });
+
+    modalThumbs.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-thumb]");
+      if (t) {
+        currentImgIdx = Number(t.dataset.thumb);
+        updateGallery();
+      }
+    });
+
+    galPrev.addEventListener("click", () => {
+      if (!currentGame) return;
+      currentImgIdx = (currentImgIdx - 1 + currentGame.images.length) % currentGame.images.length;
+      updateGallery();
+    });
+
+    galNext.addEventListener("click", () => {
+      if (!currentGame) return;
+      currentImgIdx = (currentImgIdx + 1) % currentGame.images.length;
+      updateGallery();
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeGameModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeGameModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeGameModal(); });
+
+    // RENDER COMBOS
+    document.getElementById("combos-grid").innerHTML = COMBOS.map(c => {
+      const msg = `Olá! Quero reservar o Combo "${c.name}" (${c.price}) d'O Sótão para a minha mesa.`;
+      return `
+        <article class="combo-card">
+          <div>
+            <span class="combo-tag">${c.tag}</span>
+            <h3 class="combo-name">${c.name}</h3>
+            <p class="combo-items">${c.items}</p>
+          </div>
+          <div class="combo-footer">
+            <div class="combo-price">${c.price}<span>${c.period}</span></div>
+            <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Reservar combo</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    // FILTER EVENTS
+    document.getElementById("filter-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderGames(btn.dataset.filter);
+    });
+
+    // CURADORIA INTERATIVA (LOGICA REAL DO ACERVO)
+    const state = { group: "casal", vibe: "leve", time: "curto" };
+    function updateRecommendation() {
+      let title = "Sea Salt & Paper (Reserva: Takenoko)";
+      let desc = "Arte de origami premiada, regras simples em 3 minutos e partidas deliciosas de 30 minutos para curtir a dois.";
+
+      if (state.group === "casal") {
+        if (state.vibe === "estrategia" && state.time === "medio") {
+          title = "KeyForge (Reserva: That Time You Killed Me)";
+          desc = "Duelo 1 contra 1 com baralhos únicos já prontos: abre a caixa e joga sem precisar montar deck.";
+        } else if (state.vibe === "estrategia") {
+          title = "That Time You Killed Me (Reserva: Sea Salt & Paper)";
+          desc = "Duelo mental inteligente de viagem no tempo para duas pessoas, em 20 a 30 minutos.";
+        } else if (state.vibe === "risada") {
+          title = "Scout ou Coup Disney (Reserva: Sea Salt & Paper)";
+          desc = "Partidas rápidas e viciantes para dar risada sem complicação (ou leve o Combo Noite a Dois por R$ 40).";
+        } else {
+          title = state.time === "medio" ? "Takenoko (Reserva: Sea Salt & Paper)" : "Sea Salt & Paper (Reserva: Takenoko)";
+          desc = "Clima acolhedor, visual encantador e regras simples para curtir a dois fora das telas.";
+        }
+      } else if (state.group === "familia") {
+        if (state.vibe === "risada") {
+          title = "King of Tokyo (Reserva: Dungeon Fighter)";
+          desc = "Monstros gigantes decididos nos dados ou arremessos malucos em equipe. Diversão garantida a partir dos 8 anos.";
+        } else if (state.vibe === "estrategia") {
+          title = "Takenoko (Reserva: Sea Salt & Paper)";
+          desc = "Estratégia leve com o jardineiro e o panda faminto. Agrada crianças e adultos na mesma mesa.";
+        } else {
+          title = "Takenoko ou Perfil 6 (Combo Família: R$ 55)";
+          desc = "Fáceis de explicar em 3 minutos e perfeitos para reunir todas as idades na sala.";
+        }
+      } else if (state.group === "amigos") {
+        if (state.vibe === "risada") {
+          title = state.time === "medio" ? "Dungeon Fighter (Reserva: Deception)" : "Coup ou Scout (Reserva: Deception)";
+          desc = "Blefe olhando no olho ou dados voando no alvo de jeitos absurdos. É o perfil perfeito do Combo Resenha com Amigos (R$ 55).";
+        } else if (state.vibe === "estrategia") {
+          title = state.time === "medio" ? "Tiranos da Umbreterna (Reserva: 7 Wonders)" : "7 Wonders (Reserva: Sea Salt & Paper)";
+          desc = state.time === "medio"
+            ? "Fantasia de D&D com construção de baralho e controle de mapa para quem gosta de decisões profundas."
+            : "Construa uma civilização inteira em 30 minutos com todo mundo jogando ao mesmo tempo.";
+        } else {
+          title = "Scout ou King of Tokyo (Reserva: Perfil 6)";
+          desc = "Mesa animada, ritmo rápido e zero peso nas regras para conversar e dar risada.";
+        }
+      } else if (state.group === "grande") {
+        if (state.vibe === "estrategia") {
+          title = "7 Wonders (Reserva: Deception)";
+          desc = "Suporta até 7 jogadores simultâneos sem tempo ocioso, fechando em cerca de 30 minutos.";
+        } else {
+          title = "Deception: Murder in Hong Kong (Reserva: Perfil 6)";
+          desc = "Aguenta de 4 a 12 pessoas debatendo quem é o assassino na mesa. Vale demais o Combo Festa Completa (R$ 65).";
+        }
+      }
+
+      document.getElementById("rec-title").textContent = title;
+      document.getElementById("rec-desc").textContent = desc;
+      document.getElementById("rec-cta").href = wa(
+        `Olá! Fiz o teste no site d'O Sótão e a indicação para a minha mesa foi: ${title}. Quero verificar disponibilidade para o fim de semana!`
+      );
+    }
+
+    document.querySelectorAll(".choice-list").forEach(list => {
+      list.addEventListener("click", (e) => {
+        const btn = e.target.closest(".choice-btn");
+        if (!btn) return;
+        list.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        state[list.dataset.q] = btn.dataset.val;
+        updateRecommendation();
+      });
+    });
+
+    // STATIC WA LINKS
+    const defaultWa = wa("Olá! Vim pelo site d'O Sótão e quero montar a minha mesa para este fim de semana.");
+    document.getElementById("nav-cta").href = defaultWa;
+    document.getElementById("footer-wa").href = defaultWa;
+    document.getElementById("btn-achados").href = wa("Olá! Quero entrar no grupo Achados d'O Sótão para acompanhar as ofertas e o caixa aberto.");
+    document.getElementById("btn-parceria").href = wa("Olá! Quero conversar sobre uma parceria com O Sótão (Noite de Jogos em café/bar ou oficina escolar).");
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    renderGames("todos");
+    updateRecommendation();
+  </script>
+</body>
+</html>
