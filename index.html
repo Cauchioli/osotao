@@ -683,6 +683,19 @@
       color: var(--espresso);
     }
 
+    .retail-anchor {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .retail-anchor strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
     .card-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1546,10 +1559,11 @@
             <p id="modal-tip"></p>
           </div>
 
-          <div class="price-strip" style="margin-top: 8px; margin-bottom: 18px;">
+          <div class="price-strip" style="margin-top: 8px; margin-bottom: 10px;">
             <div><span>Fim de semana (sex a seg)</span><strong id="modal-fds"></strong></div>
             <div><span>Semana inteira (7 dias)</span><strong id="modal-week"></strong></div>
           </div>
+          <p class="retail-anchor" style="margin-top: 0; margin-bottom: 18px;" id="modal-retail"></p>
           <a href="#" id="modal-wa" target="_blank" rel="noopener" class="btn btn-warm" style="width: 100%;">Reservar este jogo no WhatsApp</a>
         </div>
       </div>
@@ -1579,6 +1593,7 @@
         tip: "Caixa compacta e partida de 15 minutos. Perfeito para mesa de bar, esquenta da noite ou quem nunca jogou além de Uno.",
         fds: "R$ 15",
         week: "R$ 25",
+        retail: "~R$ 100",
         tags: ["resenha", "bar"]
       },
       {
@@ -1595,6 +1610,7 @@
         tip: "Porta de entrada certeira para apresentar jogos de blefe para famílias, casais e grupos que adoram o universo Disney.",
         fds: "R$ 15",
         week: "R$ 25",
+        retail: "~R$ 130",
         tags: ["resenha", "bar", "familia", "casal"]
       },
       {
@@ -1611,6 +1627,7 @@
         tip: "Caixa minúscula, cabe em qualquer mesa de café e agrada tanto iniciantes quanto jogadores experientes.",
         fds: "R$ 15",
         week: "R$ 25",
+        retail: "~R$ 180",
         tags: ["resenha", "bar", "casal", "familia"]
       },
       {
@@ -1627,6 +1644,7 @@
         tip: "Visual impecável para levar em cafés, viagens ou noites de casal fora das telas.",
         fds: "R$ 15",
         week: "R$ 25",
+        retail: "~R$ 110",
         tags: ["casal", "bar", "familia", "estrategia"]
       },
       {
@@ -1643,6 +1661,7 @@
         tip: "Aposta sem erro para reuniões de família, festas e grupos onde nem todo mundo costuma jogar.",
         fds: "R$ 15",
         week: "R$ 25",
+        retail: "~R$ 130",
         tags: ["familia", "grande", "resenha"]
       },
       {
@@ -1659,6 +1678,7 @@
         tip: "Aguenta muita gente ao mesmo tempo sem exigir explicação demorada.",
         fds: "R$ 15",
         week: "R$ 25",
+        retail: "~R$ 90",
         tags: ["familia", "grande", "bar", "resenha"]
       },
       {
@@ -1682,6 +1702,7 @@
         tip: "Um dos melhores jogos modernos feitos exclusivamente para 2 pessoas. Perfeito para casais competitivos.",
         fds: "R$ 25",
         week: "R$ 40",
+        retail: "~R$ 300",
         tags: ["casal", "bar", "estrategia"]
       },
       {
@@ -1698,6 +1719,7 @@
         tip: "Acerta em cheio famílias com crianças a partir de 8 anos e grupos iniciantes que querem ação imediata.",
         fds: "R$ 25",
         week: "R$ 40",
+        retail: "~R$ 280",
         tags: ["familia", "resenha"]
       },
       {
@@ -1714,6 +1736,7 @@
         tip: "O campeão absoluto para grupos grandes (6 a 12 pessoas) e resenhas de fim de semana.",
         fds: "R$ 25",
         week: "R$ 40",
+        retail: "~R$ 320",
         tags: ["resenha", "grande"]
       },
       {
@@ -1730,6 +1753,7 @@
         tip: "Exemplar 100% sleevado e impecável. Escolha certeira para casal iniciante ou tarde em família.",
         fds: "R$ 25",
         week: "R$ 40",
+        retail: "~R$ 290",
         tags: ["casal", "familia"]
       },
       {
@@ -1746,6 +1770,7 @@
         tip: "Entrega estratégia real para até 7 pessoas fechando em meia hora.",
         fds: "R$ 25",
         week: "R$ 40",
+        retail: "~R$ 340",
         tags: ["grande", "estrategia"]
       },
       {
@@ -1762,6 +1787,7 @@
         tip: "Exemplar seminovo. Use uma mesa com espaço livre e prepare o celular para gravar as risadas.",
         fds: "R$ 30",
         week: "R$ 45",
+        retail: "~R$ 360",
         tags: ["resenha", "familia"]
       },
       {
@@ -1778,6 +1804,7 @@
         tip: "Nosso peso pesado para quem gosta de fantasia, RPG e estratégia densa.",
         fds: "R$ 35",
         week: "R$ 55",
+        retail: "~R$ 460",
         tags: ["estrategia"]
       },
       {
@@ -1794,6 +1821,7 @@
         tip: "Perfeito para casais ou amigos que amam card games sem querer gastar fortunas montando baralho.",
         fds: "R$ 30",
         week: "R$ 45",
+        retail: "~R$ 300",
         tags: ["casal", "estrategia"]
       },
       {
@@ -1810,6 +1838,7 @@
         tip: "Pode ser combinado com a Era da Ascensão para misturar baralhos e fazer um mini torneio em casa.",
         fds: "R$ 30",
         week: "R$ 45",
+        retail: "~R$ 320",
         tags: ["casal", "estrategia"]
       }
     ];
@@ -1887,6 +1916,7 @@
                   <div><span>Fim de semana</span><strong>${g.fds}</strong></div>
                   <div><span>7 dias corridos</span><strong>${g.week}</strong></div>
                 </div>
+                <p class="retail-anchor">Valor médio na loja: <strong>${g.retail}</strong></p>
                 <div class="card-actions">
                   <button type="button" class="btn btn-soft-dark btn-sm" data-open-game="${idx}">Fotos e regras</button>
                   <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn btn-espresso btn-sm">Reservar</a>
@@ -2039,6 +2069,7 @@
       document.getElementById("modal-tip").textContent = currentGame.tip;
       document.getElementById("modal-fds").textContent = currentGame.fds;
       document.getElementById("modal-week").textContent = currentGame.week;
+      document.getElementById("modal-retail").innerHTML = `Valor médio deste jogo novo na loja: <strong>${currentGame.retail}</strong> (experimente em casa por uma fração do preço).`;
       document.getElementById("modal-wa").href = wa(`Olá! Vi os detalhes de "${currentGame.name}" no site d'O Sótão e quero reservar para o fim de semana.`);
       renderGallery();
       modal.classList.add("open");
