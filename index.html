@@ -698,91 +698,206 @@
       gap: 8px;
     }
 
-    /* CARDAPIO DE COMBOS (COZY CAFE MENU) */
+    /* COMBOS DE FIM DE SEMANA (KITS VISUAIS COM LEQUE DE CAPAS REAIS) */
     .menu-section {
       background-color: var(--espresso);
       color: var(--paper);
+      position: relative;
     }
 
-    .menu-layout {
-      display: grid;
-      grid-template-columns: 0.75fr 1.25fr;
-      gap: 52px;
-      align-items: start;
+    .combos-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 42px;
     }
 
-    .menu-intro h2 {
-      font-size: clamp(2rem, 3.4vw, 2.8rem);
+    .combos-header-main {
+      max-width: 580px;
+    }
+
+    .combos-header h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
       color: var(--paper-light);
-      line-height: 1.1;
-      margin-bottom: 14px;
+      line-height: 1.08;
+      margin-bottom: 12px;
     }
 
-    .menu-intro p {
-      font-size: 0.94rem;
-      color: rgba(244, 237, 227, 0.74);
+    .combos-header p {
+      font-size: 0.96rem;
+      color: rgba(244, 237, 227, 0.76);
     }
 
-    .menu-card-wrap {
+    .combos-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .combos-perk {
+      font-size: 0.78rem;
+      color: rgba(244, 237, 227, 0.84);
+      background: rgba(244, 237, 227, 0.06);
+      border: 1px solid var(--rule-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .combo-card {
       background: var(--espresso-soft);
       border: 1px solid var(--rule-dark);
       border-radius: 22px;
-      padding: 12px 30px;
-    }
-
-    .menu-row {
+      padding: 24px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .combo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(221, 104, 54, 0.45);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34);
+    }
+
+    .combo-card.featured {
+      background: linear-gradient(165deg, #35261E 0%, #261C17 100%);
+      border-color: rgba(221, 104, 54, 0.55);
+    }
+
+    .combo-top-bar {
+      display: flex;
       align-items: center;
-      gap: 24px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--rule-dark);
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .menu-row:last-child {
-      border-bottom: none;
-    }
-
-    .menu-row-main .menu-tag {
-      font-size: 0.72rem;
+    .combo-tag {
+      font-size: 0.71rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: #F0B89C;
-      margin-bottom: 4px;
-      display: block;
     }
 
-    .menu-row-main h3 {
-      font-size: 1.45rem;
+    .combo-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .combo-fan {
+      height: 126px;
+      background: rgba(22, 16, 13, 0.45);
+      border: 1px solid rgba(244, 237, 227, 0.07);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .combo-fan-img {
+      width: 76px;
+      height: 94px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 3px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+      margin: 0 -10px;
+      transition: transform 0.28s ease;
+    }
+
+    .combo-fan-img:nth-child(1) { transform: rotate(-7deg) translateY(4px); }
+    .combo-fan-img:nth-child(2) { transform: rotate(2deg) translateY(-3px); z-index: 2; }
+    .combo-fan-img:nth-child(3) { transform: rotate(8deg) translateY(5px); }
+    .combo-fan-img:nth-child(4) { transform: rotate(13deg) translateY(8px); }
+
+    .combo-card:hover .combo-fan-img:nth-child(1) { transform: rotate(-10deg) translate(-5px, 2px); }
+    .combo-card:hover .combo-fan-img:nth-child(2) { transform: rotate(0deg) translateY(-6px) scale(1.03); }
+    .combo-card:hover .combo-fan-img:nth-child(3) { transform: rotate(10deg) translate(5px, 3px); }
+    .combo-card:hover .combo-fan-img:nth-child(4) { transform: rotate(16deg) translate(8px, 6px); }
+
+    .combo-card h3 {
+      font-size: 1.55rem;
       color: var(--paper-light);
-      margin-bottom: 4px;
+      line-height: 1.15;
+      margin-bottom: 8px;
     }
 
-    .menu-row-main p {
+    .combo-items {
       font-size: 0.87rem;
-      color: rgba(244, 237, 227, 0.72);
-      max-width: 480px;
+      color: rgba(244, 237, 227, 0.74);
+      line-height: 1.55;
     }
 
-    .menu-row-price {
-      text-align: right;
-      flex-shrink: 0;
+    .combo-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .menu-row-price strong {
-      display: block;
+    .combo-pricing-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .combo-price-now {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .combo-price-now strong {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.95rem;
+      font-weight: 500;
       color: var(--paper-light);
       line-height: 1;
-      margin-bottom: 4px;
     }
 
-    .menu-row-price span {
-      display: block;
-      font-size: 0.73rem;
-      color: rgba(244, 237, 227, 0.56);
-      margin-bottom: 10px;
+    .combo-price-now small {
+      font-size: 0.78rem;
+      color: rgba(244, 237, 227, 0.58);
+    }
+
+    .combo-was {
+      font-size: 0.78rem;
+      color: rgba(244, 237, 227, 0.5);
+      text-decoration: line-through;
+    }
+
+    .combo-retail {
+      font-size: 0.76rem;
+      color: #F0B89C;
+      margin-top: -6px;
+    }
+
+    .combo-footer .btn {
+      width: 100%;
     }
 
     /* DIA E NOITE + CONSTRUINDO JUNTOS O FUTURO ESPACO */
@@ -1189,11 +1304,13 @@
         z-index: 2;
       }
       .now-grid,
-      .menu-layout,
       .atmo-grid,
       .together-grid,
       .modal-grid {
         grid-template-columns: 1fr;
+      }
+      .combos-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .games-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1233,9 +1350,8 @@
       .games-grid { grid-template-columns: 1fr; gap: 18px; }
       .game-photo { height: 215px; }
       .game-photo img { max-height: 182px; }
-      .menu-card-wrap { padding: 8px 20px; }
-      .menu-row { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .menu-row-price { text-align: left; }
+      .combos-grid { grid-template-columns: 1fr; gap: 18px; }
+      .combo-card { padding: 20px; }
       .diptych { gap: 12px; }
       .diptych figure:last-child { margin-top: 16px; }
       .modal-backdrop { padding: 0; align-items: flex-end; }
@@ -1405,15 +1521,21 @@
     </div>
   </section>
 
-  <!-- CARDAPIO DE COMBOS -->
+  <!-- COMBOS DE FIM DE SEMANA -->
   <section id="combos" class="menu-section">
-    <div class="wrap menu-layout">
-      <div class="menu-intro">
-        <span class="kicker" style="color: #F0B89C;">Até 20% de economia</span>
-        <h2>Combos de Fim de Semana</h2>
-        <p>Leve de 2 a 4 caixas juntas de sexta a segunda para ter o jogo rápido de esquenta e o prato principal da mesa, sem depender de uma única partida.</p>
+    <div class="wrap">
+      <div class="combos-header">
+        <div class="combos-header-main">
+          <span class="kicker" style="color: #F0B89C;">Até 20% de economia</span>
+          <h2>Combos de Fim de Semana</h2>
+          <p>Leve de 2 a 4 caixas juntas de sexta a segunda para ter o jogo rápido de esquenta e o prato principal da mesa, sem depender de uma única partida.</p>
+        </div>
+        <div class="combos-perks">
+          <span class="combos-perk">Áudio de 90s para cada jogo</span>
+          <span class="combos-perk">Retira sexta, devolve segunda</span>
+        </div>
       </div>
-      <div class="menu-card-wrap" id="combos-list"></div>
+      <div class="combos-grid" id="combos-list"></div>
     </div>
   </section>
 
@@ -1846,46 +1968,70 @@
 
     const COMBOS = [
       {
-        tag: "Para Dois · Economia ~20%",
+        tag: "2 jogos · Para Dois",
         name: "Noite a Dois",
-        items: "2 jogos escolhidos para jogar a dois (ex: Takenoko + That Time You Killed Me, ou Sea Salt & Paper + Scout).",
+        items: "Takenoko + That Time You Killed Me (ou troque por Sea Salt & Paper + Scout).",
+        covers: ["assets/games/takenoko.jpg", "assets/games/that-time-you-killed-me.jpg"],
         price: "R$ 40",
-        period: "sexta a segunda"
+        was: "Avulso R$ 50",
+        retail: "~R$ 550 em jogos na loja",
+        period: "sexta a segunda",
+        featured: false
       },
       {
-        tag: "Iniciantes · Economia ~18%",
+        tag: "3 jogos · Iniciantes",
         name: "Primeiro Contato",
-        items: "3 jogos de entrada fáceis de explicar (Coup + Scout ou Perfil Express + King of Tokyo).",
+        items: "3 títulos fáceis de explicar para quem está começando: Coup + Scout (ou Perfil Express) + King of Tokyo.",
+        covers: ["assets/games/coup.jpg", "assets/games/scout.jpg", "assets/games/king-of-tokyo.jpg"],
         price: "R$ 45",
-        period: "sexta a segunda"
+        was: "Avulso R$ 55",
+        retail: "~R$ 520 em jogos na loja",
+        period: "sexta a segunda",
+        featured: false
       },
       {
-        tag: "Com Crianças 8+ · Economia ~15%",
-        name: "Família na Mesa",
-        items: "3 jogos leves para todas as idades (Takenoko + King of Tokyo + Perfil 6).",
-        price: "R$ 55",
-        period: "sexta a segunda"
-      },
-      {
-        tag: "3 a 6 Amigos · Economia ~20%",
+        tag: "3 jogos · 3 a 6 Amigos",
         name: "Resenha com Amigos",
-        items: "3 jogos de risada, blefe e bagunça boa (Deception + Coup + Dungeon Fighter).",
+        items: "Risada, blefe e bagunça boa para virar a noite: Deception + Coup + Dungeon Fighter.",
+        covers: ["assets/games/deception.jpg", "assets/games/coup.jpg", "assets/games/dungeon-fighter.jpg"],
         price: "R$ 55",
-        period: "sexta a segunda"
+        was: "Avulso R$ 70",
+        retail: "~R$ 580 em jogos na loja",
+        period: "sexta a segunda",
+        featured: true
       },
       {
-        tag: "6 a 12 Pessoas · Economia ~18%",
+        tag: "3 jogos · Família 8+",
+        name: "Família na Mesa",
+        items: "Leves e divertidos para reunir crianças, jovens e adultos: Takenoko + King of Tokyo + Perfil 6.",
+        covers: ["assets/games/takenoko.jpg", "assets/games/king-of-tokyo.jpg", "assets/games/perfil-6.jpg"],
+        price: "R$ 55",
+        was: "Avulso R$ 65",
+        retail: "~R$ 620 em jogos na loja",
+        period: "sexta a segunda",
+        featured: false
+      },
+      {
+        tag: "4 jogos · 6 a 12 Pessoas",
         name: "Festa Completa",
-        items: "4 jogos para ninguém ficar de fora (Deception + Perfil 6 + Coup + King of Tokyo).",
+        items: "4 caixas para mesas grandes onde ninguém fica de fora: Deception + Perfil 6 + Coup + King of Tokyo.",
+        covers: ["assets/games/deception.jpg", "assets/games/perfil-6.jpg", "assets/games/coup.jpg", "assets/games/king-of-tokyo.jpg"],
         price: "R$ 65",
-        period: "sexta a segunda"
+        was: "Avulso R$ 80",
+        retail: "~R$ 680 em jogos na loja",
+        period: "sexta a segunda",
+        featured: false
       },
       {
-        tag: "7 Dias Inteiros · Economia ~20%",
+        tag: "3 jogos · 7 Dias Inteiros",
         name: "Semana Estratégica",
-        items: "2 jogos especiais/pesados somados a 1 intermediário para jogar com calma durante a semana.",
+        items: "2 jogos especiais ou pesados + 1 intermediário para jogar com calma durante a semana inteira.",
+        covers: ["assets/games/tiranos-da-umbreterna.jpg", "assets/games/7-wonders.jpg", "assets/games/takenoko.jpg"],
         price: "R$ 95",
-        period: "7 dias corridos"
+        was: "Avulso R$ 135",
+        retail: "~R$ 900 em jogos na loja",
+        period: "7 dias corridos",
+        featured: false
       }
     ];
 
@@ -1929,22 +2075,34 @@
       }).join("");
     }
 
-    // RENDER MENU COMBOS
+    // RENDER VISUAL COMBOS
     document.getElementById("combos-list").innerHTML = COMBOS.map(c => {
       const msg = `Olá! Quero reservar o Combo "${c.name}" (${c.price}) d'O Sótão.`;
+      const coversHtml = c.covers.map(src => `<img class="combo-fan-img" src="${src}" alt="" loading="lazy" />`).join("");
+      const badgeHtml = c.featured ? `<span class="combo-badge">Mais pedido</span>` : "";
       return `
-        <div class="menu-row">
-          <div class="menu-row-main">
-            <span class="menu-tag">${c.tag}</span>
+        <article class="combo-card${c.featured ? " featured" : ""}">
+          <div>
+            <div class="combo-top-bar">
+              <span class="combo-tag">${c.tag}</span>
+              ${badgeHtml}
+            </div>
+            <div class="combo-fan" aria-hidden="true">${coversHtml}</div>
             <h3>${c.name}</h3>
-            <p>${c.items}</p>
+            <p class="combo-items">${c.items}</p>
           </div>
-          <div class="menu-row-price">
-            <strong>${c.price}</strong>
-            <span>${c.period}</span>
-            <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn btn-warm btn-sm">Reservar</a>
+          <div class="combo-footer">
+            <div class="combo-pricing-row">
+              <div class="combo-price-now">
+                <strong>${c.price}</strong>
+                <small>${c.period}</small>
+              </div>
+              <span class="combo-was">${c.was}</span>
+            </div>
+            <p class="combo-retail">${c.retail}</p>
+            <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn ${c.featured ? "btn-warm" : "btn-soft-light"} btn-sm">Reservar este combo</a>
           </div>
-        </div>
+        </article>
       `;
     }).join("");
 
