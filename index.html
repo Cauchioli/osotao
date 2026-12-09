@@ -216,68 +216,48 @@
       color: var(--terracotta);
     }
 
-    /* HERO (EDITORIAL OVERLAP SOBRE FOTO ARQUEADA EM PAPEL QUENTE) */
+    /* HERO (ABERTURA MINIMALISTA CENTRALIZADA + FOTO PANORAMICA LIMPA ABAIXO) */
     .hero {
       background-color: var(--paper);
       color: var(--ink);
-      padding: 36px 0 64px;
-      position: relative;
-      overflow: hidden;
+      padding: 64px 0 68px;
       border-bottom: 1px solid var(--rule);
     }
 
-    .hero-stage {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
+    .hero-head {
+      max-width: 780px;
+      margin: 0 auto 44px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      position: relative;
-      min-height: 540px;
-    }
-
-    .hero-copy {
-      grid-column: 1 / 8;
-      grid-row: 1;
-      z-index: 2;
-      padding: 36px 0 28px;
-      position: relative;
     }
 
     .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
+      display: inline-block;
+      font-size: 0.76rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--terracotta-dark);
-      margin-bottom: 20px;
-    }
-
-    .hero-kicker::before {
-      content: "";
-      display: inline-block;
-      width: 24px;
-      height: 1px;
-      background-color: var(--terracotta);
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2.85rem, 5.6vw, 4.75rem);
-      line-height: 1.01;
+      font-size: clamp(2.8rem, 5.6vw, 4.65rem);
+      line-height: 1.04;
       font-weight: 500;
       letter-spacing: -0.025em;
       color: var(--espresso);
-      margin-bottom: 22px;
-      max-width: 14ch;
-      text-shadow: 0 2px 24px rgba(244, 237, 227, 0.85);
+      margin-bottom: 18px;
+      max-width: 17ch;
     }
 
     .hero-lead {
-      font-size: 1.06rem;
-      color: #3C3028;
-      max-width: 470px;
-      margin-bottom: 30px;
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 530px;
+      margin-bottom: 28px;
       line-height: 1.65;
     }
 
@@ -285,78 +265,57 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 34px;
+      justify-content: center;
+      gap: 12px;
     }
 
-    .hero-footnote {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(31, 23, 19, 0.14);
-      max-width: 500px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .hero-footnote strong {
-      color: var(--espresso);
-      font-weight: 600;
-    }
-
-    .hero-backdrop {
-      grid-column: 5 / 13;
-      grid-row: 1;
+    .hero-media-wrap {
       position: relative;
-      height: 560px;
-      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
     }
 
-    .arch-portal-frame {
+    .hero-panorama {
       width: 100%;
-      height: 100%;
-      border-radius: 340px 340px 26px 26px;
+      aspect-ratio: 16 / 7.8;
+      border-radius: 28px;
       overflow: hidden;
-      position: relative;
       background-color: var(--espresso-soft);
-      box-shadow: 0 24px 56px rgba(31, 23, 19, 0.14);
+      box-shadow: 0 22px 54px rgba(31, 23, 19, 0.12);
     }
 
-    .arch-portal-frame img {
+    .hero-panorama img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
-    }
-
-    .arch-portal-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        var(--paper) 0%,
-        rgba(244, 237, 227, 0.88) 18%,
-        rgba(244, 237, 227, 0.48) 38%,
-        rgba(244, 237, 227, 0.08) 64%,
-        rgba(31, 23, 19, 0.08) 100%
-      );
-      pointer-events: none;
+      object-position: center 48%;
     }
 
     .hero-seal {
       position: absolute;
-      bottom: -16px;
-      right: 22px;
-      width: 86px;
-      height: 86px;
+      top: -28px;
+      right: 32px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid var(--paper);
-      box-shadow: 0 12px 28px rgba(31, 23, 19, 0.22);
+      border: 3px solid var(--paper);
+      box-shadow: 0 10px 24px rgba(31, 23, 19, 0.18);
       background: var(--espresso);
-      z-index: 3;
+      z-index: 2;
+    }
+
+    .hero-caption {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-caption strong {
+      color: var(--espresso);
+      font-weight: 600;
     }
 
     /* SHARED SECTION TYPOGRAPHY */
@@ -1213,37 +1172,18 @@
     }
 
     @media (max-width: 960px) {
-      .hero-stage {
-        min-height: auto;
+      .hero {
+        padding: 48px 0 54px;
       }
-      .hero-backdrop {
-        grid-column: 1 / 13;
-        grid-row: 1;
-        height: 360px;
-      }
-      .arch-portal-frame {
-        border-radius: 220px 220px 22px 22px;
-      }
-      .arch-portal-frame::after {
-        background: linear-gradient(
-          180deg,
-          rgba(244, 237, 227, 0.04) 0%,
-          rgba(244, 237, 227, 0.25) 55%,
-          var(--paper) 100%
-        );
-      }
-      .hero-copy {
-        grid-column: 1 / 13;
-        grid-row: 2;
-        margin-top: -78px;
-        padding: 0 0 10px;
+      .hero-panorama {
+        aspect-ratio: 16 / 9.5;
+        border-radius: 22px;
       }
       .hero-seal {
-        top: 18px;
-        bottom: auto;
-        right: 18px;
-        width: 72px;
-        height: 72px;
+        top: -22px;
+        right: 20px;
+        width: 66px;
+        height: 66px;
       }
       .now-grid,
       .menu-layout,
@@ -1268,13 +1208,13 @@
       .wrap { padding: 0 16px; }
       .masthead-inner { height: 60px; }
       .brand-link span { font-size: 1.2rem; }
-      .hero { padding: 20px 0 42px; }
-      .hero-backdrop { height: 270px; }
-      .hero-copy { margin-top: -58px; }
-      .hero h1 { font-size: 2.55rem; max-width: 100%; }
-      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero { padding: 36px 0 44px; }
+      .hero-head { margin-bottom: 30px; }
+      .hero h1 { font-size: 2.5rem; max-width: 100%; }
+      .hero-actions { flex-direction: column; width: 100%; align-items: stretch; }
       .hero-actions .btn { width: 100%; min-height: 46px; }
-      .hero-seal { width: 64px; height: 64px; top: 14px; right: 14px; }
+      .hero-panorama { aspect-ratio: 4 / 3; border-radius: 18px; }
+      .hero-seal { width: 58px; height: 58px; top: -18px; right: 14px; }
       section { padding: 54px 0; }
       .now-card { padding: 24px 20px; }
       .filter-row {
@@ -1331,32 +1271,27 @@
     </div>
   </header>
 
-  <!-- HERO (COMPOSICAO EDITORIAL COM TIPOGRAFIA SOBREPOSTA A FOTO ARQUEADA) -->
+  <!-- HERO (ABERTURA MINIMALISTA CENTRALIZADA + FOTO PANORAMICA LIMPA ABAIXO) -->
   <header class="hero">
     <div class="wrap">
-      <div class="hero-stage">
-        <div class="hero-backdrop">
-          <div class="arch-portal-frame">
-            <img src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, café e livros n'O Sótão" />
-          </div>
-          <div class="hero-seal">
-            <img src="assets/selo.jpg" alt="Selo circular O Sótão" />
-          </div>
+      <div class="hero-head">
+        <span class="hero-kicker">Itapetininga, SP · Jogos de tabuleiro e encontros</span>
+        <h1>Onde o celular descansa e a mesa ganha vida.</h1>
+        <p class="hero-lead">Alugue jogos de tabuleiro modernos para levar para casa no fim de semana ou sente à mesa com a gente nos encontros presenciais em cafés parceiros da cidade.</p>
+        <div class="hero-actions">
+          <a href="#estante" class="btn btn-warm">Explorar os 15 jogos</a>
+          <a href="#agora" class="btn btn-soft-dark">Participar dos encontros</a>
         </div>
+      </div>
 
-        <div class="hero-copy">
-          <span class="hero-kicker">Itapetininga, SP · Jogos de tabuleiro e encontros</span>
-          <h1>Onde o celular descansa e a mesa ganha vida.</h1>
-          <p class="hero-lead">Alugue jogos de tabuleiro modernos para levar para casa no fim de semana ou sente à mesa com a gente nos encontros presenciais em cafés parceiros da cidade.</p>
-          <div class="hero-actions">
-            <a href="#estante" class="btn btn-warm">Explorar os 15 jogos</a>
-            <a href="#agora" class="btn btn-soft-dark">Participar dos encontros</a>
-          </div>
-          <div class="hero-footnote">
-            <span><strong>Aluguel (sex a seg):</strong> a partir de R$ 15 com áudio de 90s das regras</span>
-            <span><strong>Encontros presenciais:</strong> cafés parceiros em Itapetininga</span>
-          </div>
+      <div class="hero-media-wrap">
+        <div class="hero-seal">
+          <img src="assets/selo.jpg" alt="Selo circular O Sótão" />
         </div>
+        <div class="hero-panorama">
+          <img src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, café e livros n'O Sótão" />
+        </div>
+        <p class="hero-caption"><strong>Aluguel de sexta a segunda</strong> a partir de R$ 15 (com áudio de 90s das regras) · <strong>Encontros presenciais</strong> em cafés parceiros de Itapetininga</p>
       </div>
     </div>
   </header>
