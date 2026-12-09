@@ -7,7 +7,7 @@
   <meta name="description" content="Onde o celular descansa e a mesa ganha vida. Aluguel de jogos de tabuleiro modernos e encontros presenciais em cafés parceiros de Itapetininga/SP." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --espresso: #1F1713;
@@ -38,7 +38,7 @@
     }
 
     body {
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       background-color: var(--paper);
       color: var(--ink);
       line-height: 1.65;
@@ -58,9 +58,10 @@
     }
 
     h1, h2, h3, .display {
-      font-family: 'DM Serif Display', serif;
-      font-weight: 400;
-      letter-spacing: -0.01em;
+      font-family: 'Newsreader', Georgia, serif;
+      font-optical-sizing: auto;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
 
     img {
@@ -107,7 +108,7 @@
     }
 
     .brand-link span {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Newsreader', Georgia, serif;
       font-size: 1.35rem;
       letter-spacing: 0.08em;
     }
@@ -138,7 +139,7 @@
       gap: 8px;
       padding: 13px 24px;
       border-radius: 999px;
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
@@ -197,129 +198,147 @@
       color: var(--terracotta);
     }
 
-    /* HERO (WARM, VIVID, ARCHED PORTAL PHOTO) */
+    /* HERO (EDITORIAL OVERLAP SOBRE FOTO ARQUEADA EM PAPEL QUENTE) */
     .hero {
-      background: radial-gradient(circle at 75% 35%, rgba(221, 104, 54, 0.16), transparent 55%),
-                  radial-gradient(circle at 15% 80%, rgba(221, 104, 54, 0.08), transparent 45%),
-                  var(--espresso);
-      color: var(--paper);
-      padding: 64px 0 74px;
+      background-color: var(--paper);
+      color: var(--ink);
+      padding: 36px 0 64px;
       position: relative;
       overflow: hidden;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .hero-grid {
+    .hero-stage {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      grid-template-columns: repeat(12, 1fr);
       align-items: center;
+      position: relative;
+      min-height: 540px;
     }
 
-    .hero-pill {
+    .hero-copy {
+      grid-column: 1 / 8;
+      grid-row: 1;
+      z-index: 2;
+      padding: 36px 0 28px;
+      position: relative;
+    }
+
+    .hero-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #F2B598;
-      background: rgba(221, 104, 54, 0.14);
-      border: 1px solid rgba(221, 104, 54, 0.3);
-      padding: 6px 14px;
-      border-radius: 999px;
+      color: var(--terracotta-dark);
       margin-bottom: 20px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.55rem, 5vw, 4.1rem);
-      line-height: 1.05;
-      color: var(--paper-light);
-      margin-bottom: 18px;
+    .hero-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background-color: var(--terracotta);
     }
 
-    .hero h1 em {
-      font-style: italic;
-      color: #F0B89C;
+    .hero h1 {
+      font-size: clamp(2.85rem, 5.6vw, 4.75rem);
+      line-height: 1.01;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--espresso);
+      margin-bottom: 22px;
+      max-width: 14ch;
+      text-shadow: 0 2px 24px rgba(244, 237, 227, 0.85);
     }
 
     .hero-lead {
-      font-size: 1.02rem;
-      color: rgba(244, 237, 227, 0.84);
-      max-width: 510px;
-      margin-bottom: 28px;
+      font-size: 1.06rem;
+      color: #3C3028;
+      max-width: 470px;
+      margin-bottom: 30px;
+      line-height: 1.65;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .hero-pillars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      align-items: center;
       gap: 14px;
-      padding-top: 24px;
-      border-top: 1px solid var(--rule-dark);
+      margin-bottom: 34px;
     }
 
-    .hero-pillar {
-      background: rgba(244, 237, 227, 0.05);
-      border: 1px solid var(--rule-dark);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .hero-pillar strong {
-      display: block;
-      font-size: 0.86rem;
-      color: var(--paper-light);
-      margin-bottom: 3px;
-    }
-
-    .hero-pillar span {
-      font-size: 0.8rem;
-      color: rgba(244, 237, 227, 0.68);
-      line-height: 1.45;
-      display: block;
-    }
-
-    .hero-visual {
-      position: relative;
+    .hero-footnote {
       display: flex;
-      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(31, 23, 19, 0.14);
+      max-width: 500px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .hero-footnote strong {
+      color: var(--espresso);
+      font-weight: 600;
+    }
+
+    .hero-backdrop {
+      grid-column: 5 / 13;
+      grid-row: 1;
+      position: relative;
+      height: 560px;
+      z-index: 1;
     }
 
     .arch-portal-frame {
       width: 100%;
-      max-width: 440px;
-      border-radius: 230px 230px 24px 24px;
+      height: 100%;
+      border-radius: 340px 340px 26px 26px;
       overflow: hidden;
-      border: 1px solid rgba(240, 184, 156, 0.28);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
-      aspect-ratio: 4 / 4.4;
+      position: relative;
       background-color: var(--espresso-soft);
+      box-shadow: 0 24px 56px rgba(31, 23, 19, 0.14);
     }
 
     .arch-portal-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .arch-portal-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        var(--paper) 0%,
+        rgba(244, 237, 227, 0.88) 18%,
+        rgba(244, 237, 227, 0.48) 38%,
+        rgba(244, 237, 227, 0.08) 64%,
+        rgba(31, 23, 19, 0.08) 100%
+      );
+      pointer-events: none;
     }
 
     .hero-seal {
       position: absolute;
-      bottom: -14px;
-      left: 8px;
-      width: 92px;
-      height: 92px;
+      bottom: -16px;
+      right: 22px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid var(--terracotta);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      border: 2px solid var(--paper);
+      box-shadow: 0 12px 28px rgba(31, 23, 19, 0.22);
       background: var(--espresso);
+      z-index: 3;
     }
 
     /* SHARED SECTION TYPOGRAPHY */
@@ -429,7 +448,7 @@
       border: 1px solid var(--rule);
       background-color: var(--paper-light);
       color: var(--muted);
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
@@ -511,7 +530,7 @@
       background: var(--paper);
       border: 1px solid var(--rule);
       border-radius: 12px;
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 0.86rem;
       color: var(--ink);
       cursor: pointer;
@@ -775,7 +794,7 @@
 
     .menu-row-price strong {
       display: block;
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Newsreader', Georgia, serif;
       font-size: 1.65rem;
       color: var(--paper-light);
       line-height: 1;
@@ -813,7 +832,7 @@
 
     .story-sign {
       margin-top: 20px;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Newsreader', Georgia, serif;
       font-style: italic;
       font-size: 1.32rem;
       color: var(--espresso);
@@ -994,7 +1013,7 @@
     }
 
     .footer-brand strong {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Newsreader', Georgia, serif;
       font-size: 1.55rem;
       letter-spacing: 0.08em;
       color: var(--paper-light);
@@ -1162,7 +1181,7 @@
     }
 
     .modal-block h4 {
-      font-family: 'Archivo', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -1176,7 +1195,38 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid,
+      .hero-stage {
+        min-height: auto;
+      }
+      .hero-backdrop {
+        grid-column: 1 / 13;
+        grid-row: 1;
+        height: 360px;
+      }
+      .arch-portal-frame {
+        border-radius: 220px 220px 22px 22px;
+      }
+      .arch-portal-frame::after {
+        background: linear-gradient(
+          180deg,
+          rgba(244, 237, 227, 0.04) 0%,
+          rgba(244, 237, 227, 0.25) 55%,
+          var(--paper) 100%
+        );
+      }
+      .hero-copy {
+        grid-column: 1 / 13;
+        grid-row: 2;
+        margin-top: -78px;
+        padding: 0 0 10px;
+      }
+      .hero-seal {
+        top: 18px;
+        bottom: auto;
+        right: 18px;
+        width: 72px;
+        height: 72px;
+      }
       .now-grid,
       .menu-layout,
       .atmo-grid,
@@ -1200,13 +1250,13 @@
       .wrap { padding: 0 16px; }
       .masthead-inner { height: 60px; }
       .brand-link span { font-size: 1.2rem; }
-      .hero { padding: 38px 0 48px; }
-      .hero-grid { gap: 32px; }
-      .hero-actions { flex-direction: column; }
+      .hero { padding: 20px 0 42px; }
+      .hero-backdrop { height: 270px; }
+      .hero-copy { margin-top: -58px; }
+      .hero h1 { font-size: 2.55rem; max-width: 100%; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
       .hero-actions .btn { width: 100%; min-height: 46px; }
-      .hero-pillars { grid-template-columns: 1fr; }
-      .arch-portal-frame { max-width: 310px; aspect-ratio: 4 / 3.8; }
-      .hero-seal { width: 76px; height: 76px; bottom: -10px; left: 16px; }
+      .hero-seal { width: 64px; height: 64px; top: 14px; right: 14px; }
       section { padding: 54px 0; }
       .now-card { padding: 24px 20px; }
       .filter-row {
@@ -1263,35 +1313,31 @@
     </div>
   </header>
 
-  <!-- HERO (FOCO EM ALUGUEL + ENCONTROS, FOTO VIVA EM PORTAL ARQUEADO) -->
+  <!-- HERO (COMPOSICAO EDITORIAL COM TIPOGRAFIA SOBREPOSTA A FOTO ARQUEADA) -->
   <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="hero-pill">Itapetininga · Aluguel &amp; Encontros de Jogos</span>
-        <h1>Onde o celular descansa e a <em>mesa ganha vida.</em></h1>
-        <p class="hero-lead">Alugue jogos de tabuleiro modernos para o fim de semana em casa ou venha jogar com a gente nos nossos encontros em cafés parceiros de Itapetininga, com regras explicadas sem complicação.</p>
-        <div class="hero-actions">
-          <a href="#estante" class="btn btn-warm">Explorar os 15 jogos</a>
-          <a href="#agora" class="btn btn-soft-light">Participar dos encontros</a>
-        </div>
-        <div class="hero-pillars">
-          <div class="hero-pillar">
-            <strong>Aluguel para casa (sex a seg)</strong>
-            <span>A partir de R$ 15 no fim de semana, já com áudio curto nosso explicando as regras em 90 segundos.</span>
+    <div class="wrap">
+      <div class="hero-stage">
+        <div class="hero-backdrop">
+          <div class="arch-portal-frame">
+            <img src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, café e livros n'O Sótão" />
           </div>
-          <div class="hero-pillar">
-            <strong>Tardes &amp; Noites em cafés</strong>
-            <span>Encontros presenciais em Itapetininga para conhecer jogos novos, tomar café e jogar com a gente ensinando.</span>
+          <div class="hero-seal">
+            <img src="assets/selo.jpg" alt="Selo circular O Sótão" />
           </div>
         </div>
-      </div>
 
-      <div class="hero-visual">
-        <div class="arch-portal-frame">
-          <img src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, café e livros n'O Sótão" />
-        </div>
-        <div class="hero-seal">
-          <img src="assets/selo.jpg" alt="Selo circular O Sótão" />
+        <div class="hero-copy">
+          <span class="hero-kicker">Itapetininga, SP · Jogos de tabuleiro e encontros</span>
+          <h1>Onde o celular descansa e a mesa ganha vida.</h1>
+          <p class="hero-lead">Alugue jogos de tabuleiro modernos para levar para casa no fim de semana ou sente à mesa com a gente nos encontros presenciais em cafés parceiros da cidade.</p>
+          <div class="hero-actions">
+            <a href="#estante" class="btn btn-warm">Explorar os 15 jogos</a>
+            <a href="#agora" class="btn btn-soft-dark">Participar dos encontros</a>
+          </div>
+          <div class="hero-footnote">
+            <span><strong>Aluguel (sex a seg):</strong> a partir de R$ 15 com áudio de 90s das regras</span>
+            <span><strong>Encontros presenciais:</strong> cafés parceiros em Itapetininga</span>
+          </div>
         </div>
       </div>
     </div>
