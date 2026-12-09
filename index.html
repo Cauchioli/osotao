@@ -216,21 +216,14 @@
       color: var(--terracotta);
     }
 
-    /* HERO (OPCAO B: PAINEL FOTOGRAFICO ORGANICO SOBRE PAPEL CREME, 100% NA PRIMEIRA DOBRA) */
+    /* HERO (FOTO FULL-BLEED DE PONTA A PONTA, 100% NA PRIMEIRA DOBRA) */
     .hero {
-      background-color: var(--paper);
-      padding: 20px 0 34px;
-    }
-
-    .hero-card {
       position: relative;
-      border-radius: 30px;
-      overflow: hidden;
-      min-height: clamp(470px, calc(100vh - 124px), 610px);
+      min-height: clamp(500px, calc(100vh - 68px), 660px);
       display: flex;
       align-items: flex-end;
       background-color: var(--espresso);
-      box-shadow: 0 24px 56px rgba(31, 23, 19, 0.16);
+      overflow: hidden;
     }
 
     .hero-bg {
@@ -249,9 +242,9 @@
       background: linear-gradient(
         18deg,
         rgba(22, 16, 13, 0.88) 0%,
-        rgba(22, 16, 13, 0.62) 42%,
-        rgba(22, 16, 13, 0.22) 74%,
-        rgba(22, 16, 13, 0.12) 100%
+        rgba(22, 16, 13, 0.6) 42%,
+        rgba(22, 16, 13, 0.2) 74%,
+        rgba(22, 16, 13, 0.1) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -261,7 +254,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 46px 54px;
+      padding: 56px 0 58px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -1180,23 +1173,20 @@
 
     @media (max-width: 960px) {
       .hero {
-        padding: 16px 0 28px;
-      }
-      .hero-card {
-        min-height: 500px;
-        border-radius: 24px;
+        min-height: 520px;
       }
       .hero-content {
-        padding: 36px 32px;
+        padding: 40px 0 44px;
         flex-direction: column;
         align-items: flex-start;
       }
       .hero-seal {
         position: absolute;
-        top: 20px;
-        right: 20px;
-        width: 64px;
-        height: 64px;
+        top: 22px;
+        right: 22px;
+        width: 66px;
+        height: 66px;
+        z-index: 2;
       }
       .now-grid,
       .menu-layout,
@@ -1221,9 +1211,8 @@
       .wrap { padding: 0 16px; }
       .masthead-inner { height: 60px; }
       .brand-link span { font-size: 1.2rem; }
-      .hero { padding: 14px 0 24px; }
-      .hero-card { min-height: 510px; border-radius: 22px; }
-      .hero-content { padding: 26px 22px 28px; }
+      .hero { min-height: 510px; }
+      .hero-content { padding: 30px 0 36px; }
       .hero h1 { font-size: 2.35rem; max-width: 100%; }
       .hero-lead { font-size: 0.94rem; margin-bottom: 22px; }
       .hero-actions { flex-direction: column; width: 100%; align-items: stretch; }
@@ -1285,27 +1274,25 @@
     </div>
   </header>
 
-  <!-- HERO (OPCAO B: PAINEL FOTOGRAFICO ORGANICO SOBRE PAPEL CREME, INTEIRO NA PRIMEIRA DOBRA) -->
+  <!-- HERO (FOTO FULL-BLEED DE PONTA A PONTA NO FUNDO, 100% NA PRIMEIRA DOBRA) -->
   <header class="hero">
-    <div class="wrap">
-      <div class="hero-card">
-        <img class="hero-bg" src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, café e livros n'O Sótão" />
-        <div class="hero-scrim" aria-hidden="true"></div>
+    <img class="hero-bg" src="assets/interior.jpg" alt="Mesa de madeira com jogo de tabuleiro, café e livros n'O Sótão" />
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero-content">
-          <div class="hero-text">
-            <span class="hero-kicker">Itapetininga, SP · Aluguel e encontros de jogos</span>
-            <h1>Onde o celular descansa e a mesa ganha vida.</h1>
-            <p class="hero-lead">Alugue jogos de tabuleiro modernos para levar para casa no fim de semana ou sente à mesa com a gente nos encontros presenciais em cafés parceiros da cidade.</p>
-            <div class="hero-actions">
-              <a href="#estante" class="btn btn-warm">Explorar os 15 jogos</a>
-              <a href="#agora" class="btn btn-soft-light">Participar dos encontros</a>
-            </div>
+    <div class="wrap" style="width: 100%;">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-kicker">Itapetininga, SP · Aluguel e encontros de jogos</span>
+          <h1>Onde o celular descansa e a mesa ganha vida.</h1>
+          <p class="hero-lead">Alugue jogos de tabuleiro modernos para levar para casa no fim de semana ou sente à mesa com a gente nos encontros presenciais em cafés parceiros da cidade.</p>
+          <div class="hero-actions">
+            <a href="#estante" class="btn btn-warm">Explorar os 15 jogos</a>
+            <a href="#agora" class="btn btn-soft-light">Participar dos encontros</a>
           </div>
+        </div>
 
-          <div class="hero-seal">
-            <img src="assets/selo.jpg" alt="Selo circular O Sótão" />
-          </div>
+        <div class="hero-seal">
+          <img src="assets/selo.jpg" alt="Selo circular O Sótão" />
         </div>
       </div>
     </div>
