@@ -608,6 +608,36 @@
       backdrop-filter: blur(4px);
     }
 
+    .status-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--paper-light);
+      background: rgba(31, 23, 19, 0.9);
+      border: 1px solid rgba(240, 184, 156, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .game-card.rented .game-photo img {
+      opacity: 0.78;
+      filter: saturate(0.85);
+    }
+
+    .modal-status-note {
+      background: rgba(31, 23, 19, 0.06);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--espresso);
+      margin-bottom: 14px;
+    }
+
     .game-body {
       padding: 20px 22px 22px;
       display: flex;
@@ -2138,7 +2168,8 @@
             <div><span>Fim de semana (sex a seg)</span><strong id="modal-fds"></strong></div>
             <div><span>Semana inteira (7 dias)</span><strong id="modal-week"></strong></div>
           </div>
-          <p class="retail-anchor" style="margin-top: 0; margin-bottom: 18px;" id="modal-retail"></p>
+          <p class="retail-anchor" style="margin-top: 0; margin-bottom: 14px;" id="modal-retail"></p>
+          <div id="modal-status-note" class="modal-status-note" style="display: none;"></div>
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <button type="button" id="modal-add-bag" class="btn btn-warm" style="width: 100%;">Adicionar à sacola (Fim de semana)</button>
             <a href="#" id="modal-wa" target="_blank" rel="noopener" class="btn btn-soft-dark btn-sm" style="width: 100%;">Ou falar direto no WhatsApp</a>
@@ -2171,7 +2202,7 @@
         <div class="drawer-card" id="account-section">
           <div class="drawer-card-title">
             <span>Seus dados (salvo neste aparelho)</span>
-            <span id="founder-pill-tag" style="display:none;" class="founder-dot">Fundador</span>
+            <span id="founder-pill-tag" style="display:none;" class="founder-dot">Taverneiro</span>
           </div>
           <div class="field-grid">
             <input type="text" id="user-name" class="field-input" placeholder="Seu nome" autocomplete="name" />
@@ -2179,7 +2210,7 @@
           </div>
           <input type="text" id="user-neighborhood" class="field-input" style="margin-top: 8px;" placeholder="Seu bairro em Itapetininga (opcional)" />
           <div id="founder-banner" class="founder-banner" style="display: none;">
-            <span><strong>Fundador reconhecido!</strong> Você esteve na pesquisa inicial e tem 20% off na estreia.</span>
+            <span><strong>Título Taverneiro reconhecido!</strong> Você esteve na pesquisa inicial e tem 20% off na estreia com o cupom FUNDADOR.</span>
             <button type="button" id="apply-founder-quick" class="btn btn-warm btn-sm" style="padding: 6px 12px; font-size: 0.74rem;">Aplicar 20%</button>
           </div>
         </div>
@@ -2592,9 +2623,13 @@
         const idx = GAMES.indexOf(g);
         const tagText = g.images.length > 1 ? `${g.images.length} fotos` : "Ver detalhes";
         const inBag = bag.some(it => it.type === "game" && it.idx === idx);
+        const stock = catalogStock[g.name];
+        const isRented = stock && stock.status === "ALUGADO";
+        const ribbonText = isRented ? (stock.returnDate ? `Em mesa · Volta ${stock.returnDate}` : "Em mesa no momento") : "";
         return `
-          <article class="game-card">
+          <article class="game-card${isRented ? " rented" : ""}">
             <div class="game-photo" data-open-game="${idx}">
+              ${isRented ? `<span class="status-ribbon">${ribbonText}</span>` : ""}
               <img src="${g.images[0]}" alt="Capa de ${g.name}" loading="lazy" />
               <span class="photo-pill">${tagText}</span>
             </div>
@@ -2615,7 +2650,10 @@
                 <p class="retail-anchor">Valor médio na loja: <strong>${g.retail}</strong></p>
                 <div class="card-actions">
                   <button type="button" class="btn btn-soft-dark btn-sm" data-open-game="${idx}">Fotos e regras</button>
-                  <button type="button" class="btn ${inBag ? "btn-warm" : "btn-espresso"} btn-sm" data-add-game="${idx}">${inBag ? "Na sacola" : "+ Sacola"}</button>
+                  ${isRented
+                    ? `<button type="button" class="btn btn-soft-dark btn-sm" data-waitlist-game="${idx}" style="border-color: var(--terracotta); color: var(--terracotta-dark);">Reservar p/ próxima</button>`
+                    : `<button type="button" class="btn ${inBag ? "btn-warm" : "btn-espresso"} btn-sm" data-add-game="${idx}">${inBag ? "Na sacola" : "+ Sacola"}</button>`
+                  }
                 </div>
               </div>
             </div>
@@ -2781,7 +2819,21 @@
       document.getElementById("modal-fds").textContent = currentGame.fds;
       document.getElementById("modal-week").textContent = currentGame.week;
       document.getElementById("modal-retail").innerHTML = `Valor médio deste jogo novo na loja: <strong>${currentGame.retail}</strong> (experimente em casa por uma fração do preço).`;
-      document.getElementById("modal-wa").href = wa(`Olá! Vi os detalhes de "${currentGame.name}" no site d'O Sótão e quero reservar para o fim de semana.`);
+      const stock = catalogStock[currentGame.name];
+      const isRented = stock && stock.status === "ALUGADO";
+      const statusNote = document.getElementById("modal-status-note");
+      const modalAddBtn = document.getElementById("modal-add-bag");
+      if (isRented) {
+        statusNote.style.display = "block";
+        statusNote.innerHTML = stock.returnDate
+          ? `<strong>Em mesa no momento:</strong> previsão de volta em <strong>${stock.returnDate}</strong>. Você já pode deixar seu nome na fila para a próxima rodada.`
+          : `<strong>Em mesa no momento:</strong> você já pode deixar seu nome na fila para ser avisado assim que voltar.`;
+        modalAddBtn.textContent = "Reservar para a próxima no WhatsApp";
+      } else {
+        statusNote.style.display = "none";
+        modalAddBtn.textContent = "Adicionar à sacola (Fim de semana)";
+      }
+      document.getElementById("modal-wa").href = wa(`Olá! Vi os detalhes de "${currentGame.name}" no site d'O Sótão e quero saber a disponibilidade.`);
       renderGallery();
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -2795,6 +2847,11 @@
     }
 
     gamesGrid.addEventListener("click", (e) => {
+      const waitBtn = e.target.closest("[data-waitlist-game]");
+      if (waitBtn) {
+        requestWaitlist(Number(waitBtn.dataset.waitlistGame));
+        return;
+      }
       const addBtn = e.target.closest("[data-add-game]");
       if (addBtn) {
         addGameToBag(Number(addBtn.dataset.addGame));
@@ -2812,11 +2869,15 @@
     document.getElementById("modal-add-bag").addEventListener("click", () => {
       if (!currentGame) return;
       const idx = GAMES.indexOf(currentGame);
-      if (idx >= 0) {
-        addGameToBag(idx);
-        closeModal();
-        openBag();
+      if (idx < 0) return;
+      const stock = catalogStock[currentGame.name];
+      if (stock && stock.status === "ALUGADO") {
+        requestWaitlist(idx);
+        return;
       }
+      addGameToBag(idx);
+      closeModal();
+      openBag();
     });
 
     modalThumbs.addEventListener("click", (e) => {
@@ -2853,6 +2914,7 @@
     const STORE_USED = "osotao_used_coupons_v1";
 
     let activeFilter = "todos";
+    let catalogStock = {};
     let bag = JSON.parse(localStorage.getItem(STORE_BAG) || "[]");
     let user = JSON.parse(localStorage.getItem(STORE_USER) || '{"name":"","phone":"","neighborhood":""}');
     let usedCoupons = JSON.parse(localStorage.getItem(STORE_USED) || "[]");
@@ -2860,6 +2922,50 @@
     let isFounder = false;
     let secretManuallyUnlocked = false;
     let selectedSecretGame = null;
+
+    async function loadCatalogStock() {
+      if (!CRM_ENDPOINT) return;
+      try {
+        const r = await fetch(`${CRM_ENDPOINT}?action=catalog`);
+        const data = await r.json();
+        if (data && data.ok && data.catalog) {
+          catalogStock = data.catalog;
+          renderGames(activeFilter);
+          renderBag();
+        }
+      } catch (err) {}
+    }
+
+    function requestWaitlist(idx) {
+      const g = GAMES[idx];
+      if (!g) return;
+      const stock = catalogStock[g.name];
+      const backInfo = stock && stock.returnDate ? ` (vi que volta em ${stock.returnDate})` : "";
+
+      if (CRM_ENDPOINT) {
+        try {
+          fetch(CRM_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              type: "waitlist",
+              gameName: g.name,
+              name: user.name || "",
+              phone: normPhone(user.phone || ""),
+              neighborhood: user.neighborhood || "",
+              isFounder: isFounder
+            })
+          });
+        } catch (err) {}
+      }
+
+      const tag = isFounder ? " [TAVERNEIRO]" : "";
+      const who = user.name ? `\nMeu nome: ${user.name}${tag}` : "";
+      const msg = `Olá, O Sótão! Vi que "${g.name}" está em mesa no momento${backInfo} e quero reservar prioridade para o próximo fim de semana assim que voltar.${who}`;
+      window.open(wa(msg), "_blank", "noopener");
+      showToast(`Fila registrada para "${g.name}"`);
+    }
 
     const bagDrawer = document.getElementById("bag-drawer");
     const toastBar = document.getElementById("toast-bar");
@@ -2956,7 +3062,7 @@
 
       const firstName = (user.name || "").trim().split(" ")[0];
       if (firstName) {
-        accBtnText.innerHTML = isFounder ? `${firstName} <span class="founder-dot">Fundador</span>` : firstName;
+        accBtnText.innerHTML = isFounder ? `${firstName} <span class="founder-dot">Taverneiro</span>` : firstName;
       } else {
         accBtnText.textContent = "Entrar";
       }
@@ -2979,7 +3085,7 @@
 
       const VALID = {
         "PRIMEIRAMESA": { pct: 15, label: "Primeira Mesa (15% off)", founderOnly: false },
-        "FUNDADOR": { pct: 20, label: "Fundador d'O Sótão (20% off)", founderOnly: true }
+        "FUNDADOR": { pct: 20, label: "Taverneiro (20% off)", founderOnly: true }
       };
 
       const rule = VALID[code];
@@ -2996,12 +3102,12 @@
       const phone = normPhone(user.phone);
       if (rule.founderOnly) {
         if (phone.length < 11) {
-          setCouponMsg("Preencha seu WhatsApp com DDD acima para validarmos seu selo de Fundador.", "err");
+          setCouponMsg("Preencha seu WhatsApp com DDD acima para validarmos seu título de Taverneiro.", "err");
           return;
         }
         await checkFounderStatus();
         if (!isFounder) {
-          setCouponMsg("O cupom FUNDADOR é exclusivo para quem deixou o WhatsApp na pesquisa inicial. Use PRIMEIRAMESA para 15% off!", "err");
+          setCouponMsg("O cupom FUNDADOR é exclusivo para Taverneiros que deixaram o WhatsApp na pesquisa inicial. Use PRIMEIRAMESA para 15% off!", "err");
           return;
         }
       }
@@ -3092,12 +3198,16 @@
             <h4>Prateleira Secreta desbloqueada</h4>
             <p>Escolha 1 caixa veterana do nosso Acervo de Batalha para levar de graça (caixas bem jogadas, completas e prontas para render boas partidas):</p>
             <div class="secret-choices">
-              ${SECRET_GAMES.map(sg => `
-                <button type="button" class="secret-choice ${selectedSecretGame === sg.id ? "selected" : ""}" data-secret="${sg.id}">
-                  <span><strong>${sg.name}</strong></span>
-                  <span style="color:#F2BEA3; font-weight:600;">${selectedSecretGame === sg.id ? "Escolhido" : "Grátis"}</span>
-                </button>
-              `).join("")}
+              ${SECRET_GAMES.map(sg => {
+                const st = catalogStock[sg.name];
+                const rented = st && st.status === "ALUGADO";
+                return `
+                  <button type="button" class="secret-choice ${selectedSecretGame === sg.id ? "selected" : ""}" data-secret="${sg.id}" ${rented ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}>
+                    <span><strong>${sg.name}</strong></span>
+                    <span style="color:#F2BEA3; font-weight:600;">${rented ? "Em mesa" : (selectedSecretGame === sg.id ? "Escolhido" : "Grátis")}</span>
+                  </button>
+                `;
+              }).join("")}
             </div>
           </div>
         `;
@@ -3261,6 +3371,8 @@
       }
 
       // Envia silenciosamente para a Planilha Google (CRM) se configurada
+      const gameNames = bag.filter(it => it.type === "game").map(it => GAMES[it.idx].name);
+      if (bonusObj) gameNames.push(bonusObj.name);
       if (CRM_ENDPOINT) {
         try {
           fetch(CRM_ENDPOINT, {
@@ -3268,10 +3380,12 @@
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
+              type: "order",
               name: user.name,
               phone: normPhone(user.phone),
               neighborhood: user.neighborhood,
               isFounder: isFounder,
+              gameNames: gameNames,
               itemsText: lines.join(" | "),
               bonus: bonusObj ? bonusObj.name : "Nenhum",
               coupon: appliedCoupon ? appliedCoupon.code : "",
@@ -3283,7 +3397,7 @@
         } catch (err) {}
       }
 
-      const headerTag = isFounder ? " [FUNDADOR]" : "";
+      const headerTag = isFounder ? " [TAVERNEIRO]" : "";
       let msg = `Olá, O Sótão! Gostaria de confirmar a disponibilidade do meu pedido:\n\n`;
       msg += `Cliente: ${user.name}${headerTag}\n`;
       msg += `WhatsApp: ${user.phone}\n`;
@@ -3308,6 +3422,7 @@
     renderCombos();
     renderBag();
     checkFounderStatus();
+    loadCatalogStock();
     updateRec();
   </script>
 </body>
