@@ -1362,6 +1362,450 @@
       .footer-inner { flex-direction: column; text-align: center; }
       .footer-nav { justify-content: center; }
     }
+
+    /* SACOLA (CARRINHO), MINHA CONTA, CUPONS E PRATELEIRA SECRETA */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--espresso);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .account-btn:hover {
+      border-color: var(--terracotta);
+    }
+
+    .founder-dot {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .bag-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .floating-bag {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--espresso);
+      color: var(--paper-light);
+      border: 1px solid rgba(244, 237, 227, 0.22);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 16px 36px rgba(22, 16, 13, 0.34);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .floating-bag.visible {
+      display: inline-flex;
+    }
+
+    .floating-bag:hover {
+      transform: translateY(-2px);
+      background: var(--terracotta);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(22, 16, 13, 0.64);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--paper-light);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper);
+    }
+
+    .drawer-header h3 {
+      font-size: 1.45rem;
+      color: var(--espresso);
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      background: var(--paper-light);
+      color: var(--espresso);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-empty {
+      text-align: center;
+      padding: 36px 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .bag-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      align-items: center;
+    }
+
+    .bag-item-img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--paper);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .bag-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bag-item-info strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--espresso);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .bag-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .period-toggle {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--espresso);
+      cursor: pointer;
+    }
+
+    .period-toggle.active {
+      background: var(--espresso);
+      color: var(--paper-light);
+      border-color: var(--espresso);
+    }
+
+    .bag-item-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bag-item-price {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .bag-remove {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.73rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* PRATELEIRA SECRETA (EASTER EGG) */
+    .secret-box {
+      background: linear-gradient(150deg, #2A1F1A 0%, #1F1713 100%);
+      color: var(--paper);
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px dashed rgba(240, 184, 156, 0.45);
+    }
+
+    .secret-box h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      color: #F2BEA3;
+      margin-bottom: 4px;
+    }
+
+    .secret-box p {
+      font-size: 0.8rem;
+      color: rgba(244, 237, 227, 0.78);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .secret-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .secret-choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 237, 227, 0.16);
+      background: rgba(244, 237, 227, 0.05);
+      color: var(--paper-light);
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .secret-choice.selected {
+      border-color: var(--terracotta);
+      background: rgba(221, 104, 54, 0.22);
+    }
+
+    .secret-locked {
+      background: var(--paper);
+      border: 1px dashed var(--rule);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .secret-key-btn {
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      color: var(--terracotta-dark);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* CONTA + CUPOM */
+    .drawer-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .drawer-card-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: #FFFFFF;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+
+    .founder-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(221, 104, 54, 0.12);
+      border: 1px solid rgba(221, 104, 54, 0.35);
+      font-size: 0.8rem;
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .coupon-msg {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .coupon-msg.ok { color: #256D43; font-weight: 500; }
+    .coupon-msg.err { color: #B4382A; font-weight: 500; }
+
+    .drawer-footer {
+      padding: 18px 24px 22px;
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--espresso);
+      padding-top: 8px;
+      margin-bottom: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .summary-total strong {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+    }
+
+    .toast-bar {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 150;
+      background: var(--espresso);
+      color: var(--paper-light);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .account-btn span.acc-label { display: none; }
+      .field-grid { grid-template-columns: 1fr; }
+      .floating-bag { right: 14px; bottom: 14px; padding: 11px 16px; font-size: 0.82rem; }
+      .toast-bar { left: 14px; right: 14px; bottom: 72px; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -1386,7 +1830,15 @@
         <li><a href="#como-funciona">Como Funciona</a></li>
       </ul>
 
-      <a href="#" id="nav-wa" class="btn btn-espresso btn-sm" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <div class="header-actions">
+        <button type="button" id="open-account-btn" class="account-btn">
+          <span class="acc-label" id="acc-btn-text">Entrar</span>
+        </button>
+        <button type="button" id="open-bag-btn" class="btn btn-espresso btn-sm bag-trigger">
+          <span>Sacola</span>
+          <span class="bag-count" id="nav-bag-count">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1687,15 +2139,112 @@
             <div><span>Semana inteira (7 dias)</span><strong id="modal-week"></strong></div>
           </div>
           <p class="retail-anchor" style="margin-top: 0; margin-bottom: 18px;" id="modal-retail"></p>
-          <a href="#" id="modal-wa" target="_blank" rel="noopener" class="btn btn-warm" style="width: 100%;">Reservar este jogo no WhatsApp</a>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button type="button" id="modal-add-bag" class="btn btn-warm" style="width: 100%;">Adicionar à sacola (Fim de semana)</button>
+            <a href="#" id="modal-wa" target="_blank" rel="noopener" class="btn btn-soft-dark btn-sm" style="width: 100%;">Ou falar direto no WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- BOTAO FLUTUANTE DA SACOLA -->
+  <button type="button" id="floating-bag-btn" class="floating-bag" aria-label="Abrir sua sacola">
+    <span>Sua Sacola</span>
+    <span class="bag-count" id="float-bag-count">0</span>
+    <span id="float-bag-total">R$ 0</span>
+  </button>
+
+  <!-- GAVETA LATERAL: SACOLA, MINHA CONTA, CUPONS E PRATELEIRA SECRETA -->
+  <div class="drawer-backdrop" id="bag-drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <h3 id="drawer-title">Sua Sacola d'O Sótão</h3>
+          <span style="font-size: 0.76rem; color: var(--muted);">Monte sua mesa e envie o pedido pronto no WhatsApp</span>
+        </div>
+        <button type="button" class="drawer-close" id="close-bag-btn" aria-label="Fechar sacola">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- IDENTIFICACAO SEM SENHA -->
+        <div class="drawer-card" id="account-section">
+          <div class="drawer-card-title">
+            <span>Seus dados (salvo neste aparelho)</span>
+            <span id="founder-pill-tag" style="display:none;" class="founder-dot">Fundador</span>
+          </div>
+          <div class="field-grid">
+            <input type="text" id="user-name" class="field-input" placeholder="Seu nome" autocomplete="name" />
+            <input type="tel" id="user-phone" class="field-input" placeholder="WhatsApp (15 9...)" autocomplete="tel" />
+          </div>
+          <input type="text" id="user-neighborhood" class="field-input" style="margin-top: 8px;" placeholder="Seu bairro em Itapetininga (opcional)" />
+          <div id="founder-banner" class="founder-banner" style="display: none;">
+            <span><strong>Fundador reconhecido!</strong> Você esteve na pesquisa inicial e tem 20% off na estreia.</span>
+            <button type="button" id="apply-founder-quick" class="btn btn-warm btn-sm" style="padding: 6px 12px; font-size: 0.74rem;">Aplicar 20%</button>
+          </div>
+        </div>
+
+        <!-- ITENS DA SACOLA -->
+        <div id="bag-items-wrap"></div>
+
+        <!-- EASTER EGG: PRATELEIRA SECRETA (ACERVO DE BATALHA GRATIS) -->
+        <div id="secret-shelf-wrap"></div>
+
+        <!-- CUPOM DE DESCONTO -->
+        <div class="drawer-card">
+          <div class="drawer-card-title">
+            <span>Cupom de desconto</span>
+            <span style="font-size: 0.68rem; text-transform: none; letter-spacing: 0;">Ex: PRIMEIRAMESA</span>
+          </div>
+          <div class="coupon-row">
+            <input type="text" id="coupon-input" class="field-input" placeholder="Digite o código" style="text-transform: uppercase;" />
+            <button type="button" id="apply-coupon-btn" class="btn btn-espresso btn-sm">Aplicar</button>
+          </div>
+          <div id="coupon-msg" class="coupon-msg"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="summary-line"><span>Subtotal</span><span id="sum-subtotal">R$ 0</span></div>
+        <div class="summary-line" id="sum-discount-row" style="display:none; color: #256D43;">
+          <span id="sum-discount-label">Desconto</span>
+          <span id="sum-discount-val">- R$ 0</span>
+        </div>
+        <div class="summary-line" id="sum-bonus-row" style="display:none; color: var(--terracotta-dark);">
+          <span id="sum-bonus-label">Prateleira Secreta</span>
+          <span>Grátis</span>
+        </div>
+        <div class="summary-total">
+          <span>Total estimado</span>
+          <strong id="sum-total">R$ 0</strong>
+        </div>
+        <button type="button" id="checkout-wa-btn" class="btn btn-warm" style="width: 100%;">Finalizar pedido no WhatsApp</button>
+        <p style="font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 8px;">Sem pagamento agora: confirmamos disponibilidade pelo WhatsApp antes do Pix.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
   <script>
-    // CONFIGURACAO RAPIDA: troque pelo seu WhatsApp com DDI + DDD (ex: 5515999999999)
-    const WHATSAPP_NUMBER = "5515999999999";
+    // CONFIGURACAO OFICIAL O SOTAO
+    const WHATSAPP_NUMBER = "5515996918236";
+    // Cole aqui a URL /exec do seu Google Apps Script (07_Script_CRM_Google_Sheets_O_Sotao.gs) para registrar pedidos e travar cupons na nuvem:
+    const CRM_ENDPOINT = "";
+
+    // Hashes SHA-256 (16 primeiros caracteres) dos WhatsApps dos Fundadores da pesquisa inicial (nenhum telefone real exposto no código)
+    const FOUNDER_HASHES = new Set([
+      "3288a5b9c2c6e352", "4915762d76ec3ca8", "fff6812d82e8c347", "7497d5b8360b39cd",
+      "30e0b4751da3f852", "ab8f99eabff5342d", "dea2a2c2d954d8ea", "ac7a68a16d70282d",
+      "15954f13af038be5", "58138dd7f2862997", "b13f6fa4ed63f5ca", "21dae74e80dc7dc9",
+      "646e1d4a2e6d5f5a", "10b642b83dc4a9eb", "214865c99f89b5e5"
+    ]);
+
+    const SECRET_GAMES = [
+      { id: "carcassonne", name: "Domínio de Carcassonne (Edição clássica Grow)", note: "Caixa veterana, completa e pronta para montar castelos." },
+      { id: "rummikub", name: "Rummikub (Clássico de peças)", note: "Caixa bem vivida, completa e viciante para toda a família." }
+    ];
 
     function wa(msg) {
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -2041,8 +2590,8 @@
       const list = filter === "todos" ? GAMES : GAMES.filter(g => g.tags.includes(filter));
       gamesGrid.innerHTML = list.map(g => {
         const idx = GAMES.indexOf(g);
-        const msg = `Olá! Vi "${g.name}" na estante d'O Sótão e quero verificar disponibilidade para este fim de semana.`;
         const tagText = g.images.length > 1 ? `${g.images.length} fotos` : "Ver detalhes";
+        const inBag = bag.some(it => it.type === "game" && it.idx === idx);
         return `
           <article class="game-card">
             <div class="game-photo" data-open-game="${idx}">
@@ -2066,7 +2615,7 @@
                 <p class="retail-anchor">Valor médio na loja: <strong>${g.retail}</strong></p>
                 <div class="card-actions">
                   <button type="button" class="btn btn-soft-dark btn-sm" data-open-game="${idx}">Fotos e regras</button>
-                  <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn btn-espresso btn-sm">Reservar</a>
+                  <button type="button" class="btn ${inBag ? "btn-warm" : "btn-espresso"} btn-sm" data-add-game="${idx}">${inBag ? "Na sacola" : "+ Sacola"}</button>
                 </div>
               </div>
             </div>
@@ -2076,35 +2625,37 @@
     }
 
     // RENDER VISUAL COMBOS
-    document.getElementById("combos-list").innerHTML = COMBOS.map(c => {
-      const msg = `Olá! Quero reservar o Combo "${c.name}" (${c.price}) d'O Sótão.`;
-      const coversHtml = c.covers.map(src => `<img class="combo-fan-img" src="${src}" alt="" loading="lazy" />`).join("");
-      const badgeHtml = c.featured ? `<span class="combo-badge">Mais pedido</span>` : "";
-      return `
-        <article class="combo-card${c.featured ? " featured" : ""}">
-          <div>
-            <div class="combo-top-bar">
-              <span class="combo-tag">${c.tag}</span>
-              ${badgeHtml}
-            </div>
-            <div class="combo-fan" aria-hidden="true">${coversHtml}</div>
-            <h3>${c.name}</h3>
-            <p class="combo-items">${c.items}</p>
-          </div>
-          <div class="combo-footer">
-            <div class="combo-pricing-row">
-              <div class="combo-price-now">
-                <strong>${c.price}</strong>
-                <small>${c.period}</small>
+    function renderCombos() {
+      document.getElementById("combos-list").innerHTML = COMBOS.map((c, idx) => {
+        const coversHtml = c.covers.map(src => `<img class="combo-fan-img" src="${src}" alt="" loading="lazy" />`).join("");
+        const badgeHtml = c.featured ? `<span class="combo-badge">Mais pedido</span>` : "";
+        const inBag = bag.some(it => it.type === "combo" && it.idx === idx);
+        return `
+          <article class="combo-card${c.featured ? " featured" : ""}">
+            <div>
+              <div class="combo-top-bar">
+                <span class="combo-tag">${c.tag}</span>
+                ${badgeHtml}
               </div>
-              <span class="combo-was">${c.was}</span>
+              <div class="combo-fan" aria-hidden="true">${coversHtml}</div>
+              <h3>${c.name}</h3>
+              <p class="combo-items">${c.items}</p>
             </div>
-            <p class="combo-retail">${c.retail}</p>
-            <a href="${wa(msg)}" target="_blank" rel="noopener" class="btn ${c.featured ? "btn-warm" : "btn-soft-light"} btn-sm">Reservar este combo</a>
-          </div>
-        </article>
-      `;
-    }).join("");
+            <div class="combo-footer">
+              <div class="combo-pricing-row">
+                <div class="combo-price-now">
+                  <strong>${c.price}</strong>
+                  <small>${c.period}</small>
+                </div>
+                <span class="combo-was">${c.was}</span>
+              </div>
+              <p class="combo-retail">${c.retail}</p>
+              <button type="button" class="btn ${c.featured || inBag ? "btn-warm" : "btn-soft-light"} btn-sm" data-add-combo="${idx}">${inBag ? "Combo na sacola" : "Adicionar combo à sacola"}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
 
     // FILTERS
     document.getElementById("filter-bar").addEventListener("click", (e) => {
@@ -2112,7 +2663,8 @@
       if (!pill) return;
       document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
-      renderGames(pill.dataset.filter);
+      activeFilter = pill.dataset.filter;
+      renderGames(activeFilter);
     });
 
     // CURATOR
@@ -2243,8 +2795,28 @@
     }
 
     gamesGrid.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-add-game]");
+      if (addBtn) {
+        addGameToBag(Number(addBtn.dataset.addGame));
+        return;
+      }
       const t = e.target.closest("[data-open-game]");
       if (t) openModal(Number(t.dataset.openGame));
+    });
+
+    document.getElementById("combos-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add-combo]");
+      if (btn) addComboToBag(Number(btn.dataset.addCombo));
+    });
+
+    document.getElementById("modal-add-bag").addEventListener("click", () => {
+      if (!currentGame) return;
+      const idx = GAMES.indexOf(currentGame);
+      if (idx >= 0) {
+        addGameToBag(idx);
+        closeModal();
+        openBag();
+      }
     });
 
     modalThumbs.addEventListener("click", (e) => {
@@ -2266,17 +2838,476 @@
 
     document.getElementById("modal-close").addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (modal.classList.contains("open")) closeModal();
+        if (bagDrawer.classList.contains("open")) closeBag();
+      }
+    });
 
-    // LINKS WHATSAPP
+    // =========================================================================
+    // SACOLA, MINHA CONTA, FUNDADORES (SHA-256), CUPONS E PRATELEIRA SECRETA
+    // =========================================================================
+    const STORE_BAG = "osotao_bag_v1";
+    const STORE_USER = "osotao_user_v1";
+    const STORE_USED = "osotao_used_coupons_v1";
+
+    let activeFilter = "todos";
+    let bag = JSON.parse(localStorage.getItem(STORE_BAG) || "[]");
+    let user = JSON.parse(localStorage.getItem(STORE_USER) || '{"name":"","phone":"","neighborhood":""}');
+    let usedCoupons = JSON.parse(localStorage.getItem(STORE_USED) || "[]");
+    let appliedCoupon = null; // { code, pct }
+    let isFounder = false;
+    let secretManuallyUnlocked = false;
+    let selectedSecretGame = null;
+
+    const bagDrawer = document.getElementById("bag-drawer");
+    const toastBar = document.getElementById("toast-bar");
+    let toastTimer = null;
+
+    function parseBRL(str) {
+      const n = Number(String(str || "0").replace(/[^\d]/g, ""));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function fmtBRL(n) {
+      return "R$ " + Number(n || 0).toFixed(2).replace(".", ",").replace(",00", "");
+    }
+
+    function normPhone(p) {
+      const d = String(p || "").replace(/\D/g, "");
+      if (d.length >= 11) return d.slice(-11);
+      if (d.length === 10) return d.slice(0, 2) + "9" + d.slice(2);
+      if (d.length === 9 && d.startsWith("9")) return "15" + d;
+      return d;
+    }
+
+    async function sha256Short(str) {
+      if (!str || !window.crypto || !crypto.subtle) return "";
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+    }
+
+    function showToast(msg) {
+      toastBar.textContent = msg;
+      toastBar.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastBar.classList.remove("show"), 2600);
+    }
+
+    function saveBag() {
+      localStorage.setItem(STORE_BAG, JSON.stringify(bag));
+    }
+
+    function addGameToBag(idx) {
+      const g = GAMES[idx];
+      if (!g) return;
+      if (bag.some(it => it.type === "game" && it.idx === idx)) {
+        openBag();
+        return;
+      }
+      bag.push({ type: "game", idx, period: "fds" });
+      saveBag();
+      renderGames(activeFilter);
+      renderBag();
+      showToast(`"${g.name}" entrou na sua sacola`);
+    }
+
+    function addComboToBag(idx) {
+      const c = COMBOS[idx];
+      if (!c) return;
+      if (bag.some(it => it.type === "combo" && it.idx === idx)) {
+        openBag();
+        return;
+      }
+      bag.push({ type: "combo", idx, period: "combo" });
+      saveBag();
+      renderCombos();
+      renderBag();
+      showToast(`Combo "${c.name}" entrou na sua sacola`);
+    }
+
+    function getItemPrice(it) {
+      if (it.type === "game") {
+        const g = GAMES[it.idx];
+        return it.period === "week" ? parseBRL(g.week) : parseBRL(g.fds);
+      }
+      return parseBRL(COMBOS[it.idx].price);
+    }
+
+    function isSecretUnlocked() {
+      const hasCombo = bag.some(it => it.type === "combo");
+      return secretManuallyUnlocked || hasCombo || bag.length >= 2;
+    }
+
+    async function checkFounderStatus() {
+      const phone = normPhone(user.phone);
+      const h = phone.length === 11 ? await sha256Short(phone) : "";
+      isFounder = FOUNDER_HASHES.has(h);
+
+      const pill = document.getElementById("founder-pill-tag");
+      const banner = document.getElementById("founder-banner");
+      const accBtnText = document.getElementById("acc-btn-text");
+      const alreadyUsed = usedCoupons.includes("FUNDADOR");
+
+      pill.style.display = isFounder ? "inline-block" : "none";
+      banner.style.display = (isFounder && !alreadyUsed && (!appliedCoupon || appliedCoupon.code !== "FUNDADOR")) ? "flex" : "none";
+
+      const firstName = (user.name || "").trim().split(" ")[0];
+      if (firstName) {
+        accBtnText.innerHTML = isFounder ? `${firstName} <span class="founder-dot">Fundador</span>` : firstName;
+      } else {
+        accBtnText.textContent = "Entrar";
+      }
+    }
+
+    function setCouponMsg(text, type) {
+      const el = document.getElementById("coupon-msg");
+      el.textContent = text;
+      el.className = "coupon-msg" + (type ? " " + type : "");
+    }
+
+    async function applyCouponCode(rawCode) {
+      const code = String(rawCode || "").trim().toUpperCase();
+      if (!code) {
+        appliedCoupon = null;
+        setCouponMsg("", "");
+        renderBag();
+        return;
+      }
+
+      const VALID = {
+        "PRIMEIRAMESA": { pct: 15, label: "Primeira Mesa (15% off)", founderOnly: false },
+        "FUNDADOR": { pct: 20, label: "Fundador d'O Sótão (20% off)", founderOnly: true }
+      };
+
+      const rule = VALID[code];
+      if (!rule) {
+        setCouponMsg("Cupom não encontrado. Experimente PRIMEIRAMESA ou FUNDADOR.", "err");
+        return;
+      }
+
+      if (usedCoupons.includes(code)) {
+        setCouponMsg(`O cupom ${code} é de uso único e já foi utilizado neste aparelho.`, "err");
+        return;
+      }
+
+      const phone = normPhone(user.phone);
+      if (rule.founderOnly) {
+        if (phone.length < 11) {
+          setCouponMsg("Preencha seu WhatsApp com DDD acima para validarmos seu selo de Fundador.", "err");
+          return;
+        }
+        await checkFounderStatus();
+        if (!isFounder) {
+          setCouponMsg("O cupom FUNDADOR é exclusivo para quem deixou o WhatsApp na pesquisa inicial. Use PRIMEIRAMESA para 15% off!", "err");
+          return;
+        }
+      }
+
+      // Validação na nuvem (Google Sheets CRM) quando conectada
+      if (CRM_ENDPOINT && phone.length === 11) {
+        setCouponMsg("Validando cupom...", "");
+        try {
+          const r = await fetch(`${CRM_ENDPOINT}?action=check&phone=${encodeURIComponent(phone)}&code=${encodeURIComponent(code)}`);
+          const data = await r.json();
+          if (data && data.canUseCode === false) {
+            setCouponMsg(data.reason || "Este WhatsApp já utilizou este cupom.", "err");
+            return;
+          }
+        } catch (err) {
+          // Fallback silencioso para trava local se offline
+        }
+      }
+
+      appliedCoupon = { code, pct: rule.pct, label: rule.label };
+      document.getElementById("coupon-input").value = code;
+      setCouponMsg(`Cupom ${code} aplicado (${rule.pct}% de desconto).`, "ok");
+      await checkFounderStatus();
+      renderBag();
+    }
+
+    function renderBag() {
+      const wrap = document.getElementById("bag-items-wrap");
+      const secretWrap = document.getElementById("secret-shelf-wrap");
+
+      let subtotal = 0;
+      bag.forEach(it => { subtotal += getItemPrice(it); });
+
+      const discount = appliedCoupon ? Math.round((subtotal * appliedCoupon.pct) / 100) : 0;
+      const total = Math.max(0, subtotal - discount);
+
+      document.getElementById("nav-bag-count").textContent = bag.length;
+      document.getElementById("float-bag-count").textContent = bag.length;
+      document.getElementById("float-bag-total").textContent = fmtBRL(total);
+      document.getElementById("floating-bag-btn").classList.toggle("visible", bag.length > 0);
+
+      if (bag.length === 0) {
+        wrap.innerHTML = `<div class="drawer-empty">Sua sacola ainda está vazia.<br/>Escolha jogos na estante ou um combo de fim de semana para montar sua mesa.</div>`;
+      } else {
+        wrap.innerHTML = bag.map((it, pos) => {
+          if (it.type === "game") {
+            const g = GAMES[it.idx];
+            const price = getItemPrice(it);
+            return `
+              <div class="bag-item">
+                <img class="bag-item-img" src="${g.images[0]}" alt="${g.name}" />
+                <div class="bag-item-info">
+                  <strong>${g.name}</strong>
+                  <div class="bag-item-controls">
+                    <button type="button" class="period-toggle ${it.period === "fds" ? "active" : ""}" data-period="${pos}:fds">Fim de semana</button>
+                    <button type="button" class="period-toggle ${it.period === "week" ? "active" : ""}" data-period="${pos}:week">7 dias</button>
+                  </div>
+                </div>
+                <div class="bag-item-right">
+                  <span class="bag-item-price">${fmtBRL(price)}</span>
+                  <button type="button" class="bag-remove" data-remove="${pos}">Remover</button>
+                </div>
+              </div>
+            `;
+          } else {
+            const c = COMBOS[it.idx];
+            return `
+              <div class="bag-item">
+                <img class="bag-item-img" src="${c.covers[0]}" alt="${c.name}" />
+                <div class="bag-item-info">
+                  <strong>Combo ${c.name}</strong>
+                  <span style="font-size: 0.74rem; color: var(--muted);">${c.period}</span>
+                </div>
+                <div class="bag-item-right">
+                  <span class="bag-item-price">${c.price}</span>
+                  <button type="button" class="bag-remove" data-remove="${pos}">Remover</button>
+                </div>
+              </div>
+            `;
+          }
+        }).join("");
+      }
+
+      // Prateleira Secreta (Easter Egg)
+      if (bag.length > 0 && isSecretUnlocked()) {
+        secretWrap.innerHTML = `
+          <div class="secret-box">
+            <h4>Prateleira Secreta desbloqueada</h4>
+            <p>Escolha 1 caixa veterana do nosso Acervo de Batalha para levar de graça (caixas bem jogadas, completas e prontas para render boas partidas):</p>
+            <div class="secret-choices">
+              ${SECRET_GAMES.map(sg => `
+                <button type="button" class="secret-choice ${selectedSecretGame === sg.id ? "selected" : ""}" data-secret="${sg.id}">
+                  <span><strong>${sg.name}</strong></span>
+                  <span style="color:#F2BEA3; font-weight:600;">${selectedSecretGame === sg.id ? "Escolhido" : "Grátis"}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (bag.length > 0) {
+        secretWrap.innerHTML = `
+          <div class="secret-locked">
+            <span>Adicione mais 1 jogo (ou 1 combo) para liberar <strong>1 jogo veterano grátis</strong> da Prateleira Secreta.</span>
+            <button type="button" class="secret-key-btn" id="easter-key-btn">Espiar chave</button>
+          </div>
+        `;
+      } else {
+        secretWrap.innerHTML = "";
+        selectedSecretGame = null;
+      }
+
+      document.getElementById("sum-subtotal").textContent = fmtBRL(subtotal);
+      const discRow = document.getElementById("sum-discount-row");
+      if (discount > 0) {
+        discRow.style.display = "flex";
+        document.getElementById("sum-discount-label").textContent = `Cupom ${appliedCoupon.code} (${appliedCoupon.pct}%)`;
+        document.getElementById("sum-discount-val").textContent = `- ${fmtBRL(discount)}`;
+      } else {
+        discRow.style.display = "none";
+      }
+
+      const bonusRow = document.getElementById("sum-bonus-row");
+      if (selectedSecretGame) {
+        const sg = SECRET_GAMES.find(x => x.id === selectedSecretGame);
+        bonusRow.style.display = "flex";
+        document.getElementById("sum-bonus-label").textContent = `Bônus: ${sg.name.split(" (")[0]}`;
+      } else {
+        bonusRow.style.display = "none";
+      }
+
+      document.getElementById("sum-total").textContent = fmtBRL(total);
+    }
+
+    function openBag(focusAccount) {
+      bagDrawer.classList.add("open");
+      bagDrawer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      renderBag();
+      if (focusAccount) {
+        setTimeout(() => document.getElementById("user-name").focus(), 120);
+      }
+    }
+
+    function closeBag() {
+      bagDrawer.classList.remove("open");
+      bagDrawer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("open-bag-btn").addEventListener("click", () => openBag(false));
+    document.getElementById("floating-bag-btn").addEventListener("click", () => openBag(false));
+    document.getElementById("open-account-btn").addEventListener("click", () => openBag(true));
+    document.getElementById("close-bag-btn").addEventListener("click", closeBag);
+    bagDrawer.addEventListener("click", (e) => { if (e.target === bagDrawer) closeBag(); });
+
+    document.getElementById("bag-items-wrap").addEventListener("click", (e) => {
+      const rem = e.target.closest("[data-remove]");
+      if (rem) {
+        bag.splice(Number(rem.dataset.remove), 1);
+        saveBag();
+        renderGames(activeFilter);
+        renderCombos();
+        renderBag();
+        return;
+      }
+      const per = e.target.closest("[data-period]");
+      if (per) {
+        const [pos, val] = per.dataset.period.split(":");
+        if (bag[Number(pos)]) {
+          bag[Number(pos)].period = val;
+          saveBag();
+          renderBag();
+        }
+      }
+    });
+
+    document.getElementById("secret-shelf-wrap").addEventListener("click", (e) => {
+      const keyBtn = e.target.closest("#easter-key-btn");
+      if (keyBtn) {
+        secretManuallyUnlocked = true;
+        showToast("Você destrancou a Prateleira Secreta d'O Sótão!");
+        renderBag();
+        return;
+      }
+      const sgBtn = e.target.closest("[data-secret]");
+      if (sgBtn) {
+        const id = sgBtn.dataset.secret;
+        selectedSecretGame = selectedSecretGame === id ? null : id;
+        renderBag();
+      }
+    });
+
+    // Inputs de conta salvos localmente
+    const nameEl = document.getElementById("user-name");
+    const phoneEl = document.getElementById("user-phone");
+    const neighEl = document.getElementById("user-neighborhood");
+    nameEl.value = user.name || "";
+    phoneEl.value = user.phone || "";
+    neighEl.value = user.neighborhood || "";
+
+    function syncUser() {
+      user = {
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        neighborhood: neighEl.value.trim()
+      };
+      localStorage.setItem(STORE_USER, JSON.stringify(user));
+      checkFounderStatus();
+    }
+
+    nameEl.addEventListener("input", syncUser);
+    phoneEl.addEventListener("input", syncUser);
+    neighEl.addEventListener("input", syncUser);
+
+    document.getElementById("apply-coupon-btn").addEventListener("click", () => {
+      applyCouponCode(document.getElementById("coupon-input").value);
+    });
+
+    document.getElementById("apply-founder-quick").addEventListener("click", () => {
+      applyCouponCode("FUNDADOR");
+    });
+
+    // FINALIZAR PEDIDO NO WHATSAPP + REGISTRO NO CRM
+    document.getElementById("checkout-wa-btn").addEventListener("click", async () => {
+      if (bag.length === 0) {
+        showToast("Adicione pelo menos 1 jogo ou combo antes de finalizar.");
+        return;
+      }
+      if (!user.name || normPhone(user.phone).length < 10) {
+        showToast("Preencha seu nome e WhatsApp ali em cima para enviarmos o pedido.");
+        nameEl.focus();
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = bag.map(it => {
+        const price = getItemPrice(it);
+        subtotal += price;
+        if (it.type === "game") {
+          const g = GAMES[it.idx];
+          const pLabel = it.period === "week" ? "7 dias corridos" : "Fim de semana (sex a seg)";
+          return `- ${g.name} (${pLabel}): ${fmtBRL(price)}`;
+        } else {
+          const c = COMBOS[it.idx];
+          return `- Combo ${c.name} (${c.period}): ${c.price}`;
+        }
+      });
+
+      const discount = appliedCoupon ? Math.round((subtotal * appliedCoupon.pct) / 100) : 0;
+      const total = Math.max(0, subtotal - discount);
+      const bonusObj = selectedSecretGame ? SECRET_GAMES.find(x => x.id === selectedSecretGame) : null;
+
+      // Marca cupom único como usado localmente
+      if (appliedCoupon && !usedCoupons.includes(appliedCoupon.code)) {
+        usedCoupons.push(appliedCoupon.code);
+        localStorage.setItem(STORE_USED, JSON.stringify(usedCoupons));
+      }
+
+      // Envia silenciosamente para a Planilha Google (CRM) se configurada
+      if (CRM_ENDPOINT) {
+        try {
+          fetch(CRM_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: user.name,
+              phone: normPhone(user.phone),
+              neighborhood: user.neighborhood,
+              isFounder: isFounder,
+              itemsText: lines.join(" | "),
+              bonus: bonusObj ? bonusObj.name : "Nenhum",
+              coupon: appliedCoupon ? appliedCoupon.code : "",
+              subtotal: subtotal,
+              discount: discount,
+              total: total
+            })
+          });
+        } catch (err) {}
+      }
+
+      const headerTag = isFounder ? " [FUNDADOR]" : "";
+      let msg = `Olá, O Sótão! Gostaria de confirmar a disponibilidade do meu pedido:\n\n`;
+      msg += `Cliente: ${user.name}${headerTag}\n`;
+      msg += `WhatsApp: ${user.phone}\n`;
+      if (user.neighborhood) msg += `Bairro: ${user.neighborhood}\n`;
+      msg += `\nItens escolhidos:\n${lines.join("\n")}\n`;
+      if (bonusObj) msg += `\nPrateleira Secreta (Grátis): ${bonusObj.name}\n`;
+      if (appliedCoupon) msg += `\nCupom aplicado: ${appliedCoupon.code} (-${appliedCoupon.pct}% / -${fmtBRL(discount)})\n`;
+      msg += `\nTotal estimado: ${fmtBRL(total)}`;
+
+      window.open(wa(msg), "_blank", "noopener");
+      await checkFounderStatus();
+    });
+
+    // LINKS WHATSAPP GERAIS
     const defaultWa = wa("Olá! Vim pelo site d'O Sótão em Itapetininga e quero conversar sobre aluguel ou encontros de jogos.");
-    document.getElementById("nav-wa").href = defaultWa;
     document.getElementById("footer-wa").href = defaultWa;
     document.getElementById("cta-encontros").href = wa("Olá! Quero entrar na lista para o próximo encontro presencial d'O Sótão em café parceiro em Itapetininga.");
     document.getElementById("cta-achados").href = wa("Olá! Quero receber o link do canal gratuito Achados d'O Sótão.");
     document.getElementById("cta-parceria").href = wa("Olá! Quero conversar sobre levar O Sótão para um café, escola ou evento.");
 
     renderGames("todos");
+    renderCombos();
+    renderBag();
+    checkFounderStatus();
     updateRec();
   </script>
 </body>
