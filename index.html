@@ -2230,8 +2230,8 @@
   <script>
     // CONFIGURACAO OFICIAL O SOTAO
     const WHATSAPP_NUMBER = "5515996918236";
-    // Cole aqui a URL /exec do seu Google Apps Script (07_Script_CRM_Google_Sheets_O_Sotao.gs) para registrar pedidos e travar cupons na nuvem:
-    const CRM_ENDPOINT = "";
+    // URL oficial do CRM Google Sheets (registro de pedidos, ranking de clientes e trava real de cupom por WhatsApp)
+    const CRM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwlREQwFOgdPmAXXZsrMsyE8stqmqA5Hd6w3F9IE09PsQ3dakAsRHNihrxTtTFnAHrl/exec";
 
     // Hashes SHA-256 (16 primeiros caracteres) dos WhatsApps dos Fundadores da pesquisa inicial (nenhum telefone real exposto no código)
     const FOUNDER_HASHES = new Set([
@@ -3266,7 +3266,7 @@
           fetch(CRM_ENDPOINT, {
             method: "POST",
             mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               name: user.name,
               phone: normPhone(user.phone),
